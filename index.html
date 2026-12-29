@@ -164,6 +164,10 @@
       background-color: var(--bg-fallback);
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       color: var(--ink);
       font-family: var(--font-body);
@@ -644,6 +648,54 @@
 
     .mini-lore { font-family: var(--font-pixel); font-size: 16px; line-height: 1.25; color: #e0f2fe; display: flex; flex-direction: column; gap: 5px; }
 
+    /* destaque quando navega pelos cantinhos */
+    .nav-target-wrap {
+      position: relative;
+      scroll-margin-top: 26px;
+    }
+
+    .nav-target-wrap.nav-highlight {
+      z-index: 6;
+    }
+
+    .nav-target-wrap.nav-highlight > :first-child {
+      border-color: #fde68a !important;
+      box-shadow:
+        0 0 0 2px rgba(253, 230, 138, 0.72),
+        0 0 24px rgba(244, 114, 182, 0.65),
+        0 10px 26px rgba(8, 5, 20, 0.55) !important;
+      animation: target-bounce 0.62s ease-in-out infinite;
+    }
+
+    .nav-piu-hop {
+      position: absolute;
+      top: -46px;
+      right: 16px;
+      width: 66px;
+      height: 66px;
+      object-fit: contain;
+      pointer-events: none;
+      z-index: 12;
+      filter: drop-shadow(0 6px 10px rgba(8, 4, 20, 0.72)) drop-shadow(0 0 12px rgba(253, 230, 138, 0.6));
+      animation: piu-perch-hop 0.56s ease-in-out infinite;
+    }
+
+    .nav-piu-hop.is-fallback {
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid #fde68a;
+    }
+
+    @keyframes target-bounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      45% { transform: translateY(-7px) scale(1.012); }
+    }
+
+    @keyframes piu-perch-hop {
+      0%, 100% { transform: translateY(0) rotate(-4deg) scale(1.04, 0.94); }
+      50% { transform: translateY(-13px) rotate(5deg) scale(0.96, 1.05); }
+    }
+
     .avatar-lace {
       background: var(--avatar-bg);
       border: 2px dotted var(--avatar-border);
@@ -861,6 +913,7 @@
       .center-split { grid-template-columns: 1fr; }
       .stamp-strip { grid-template-columns: repeat(2, 1fr); }
       .dock-track { max-width: 100px; }
+      .nav-piu-hop { width: 54px; height: 54px; top: -38px; right: 10px; }
     }
   </style>
 </head>
@@ -919,19 +972,21 @@
       </aside>
 
       <main>
-        <section id="sec-welcome" class="welcome-card">
-          <div class="welcome-title">
-            <span>bem-vindo(a) &gt;///&lt;</span>
-            <span>&lt;(=w=)&gt;</span>
-          </div>
-          <p class="welcome-text">
-            oii ♡ fiz esse cantinho aqui pra guardar nossas bobeiras, bilhetinhos soltos e tudo aquilo que a gente acaba rindo depois. nao tem pressa nenhuma aqui dentro,, eh so puxar um bilhete e ficar de boa (´｡• ω •｡`)
-          </p>
-          <div class="pixel-divider">☆ ✿ ♡ ✿ ☆</div>
-          <p class="welcome-text" style="margin-bottom: 0;">
-            <b>coisinhas que eu nao esqueco:</b> tudo comecou numa ida aleatoria nas americanas, torta de limao com batata na airfryer, sunny mandando piu e um agapornis pousando num celta branco.
-          </p>
-        </section>
+        <div id="sec-welcome" class="nav-target-wrap">
+          <section class="welcome-card">
+            <div class="welcome-title">
+              <span>bem-vindo(a) &gt;///&lt;</span>
+              <span>&lt;(=w=)&gt;</span>
+            </div>
+            <p class="welcome-text">
+              oii ♡ fiz esse cantinho aqui pra guardar nossas bobeiras, bilhetinhos soltos e tudo aquilo que a gente acaba rindo depois. nao tem pressa nenhuma aqui dentro,, eh so puxar um bilhete e ficar de boa (´｡• ω •｡`)
+            </p>
+            <div class="pixel-divider">☆ ✿ ♡ ✿ ☆</div>
+            <p class="welcome-text" style="margin-bottom: 0;">
+              <b>coisinhas que eu nao esqueco:</b> tudo comecou numa ida aleatoria nas americanas, torta de limao com batata na airfryer, sunny mandando piu e um agapornis pousando num celta branco.
+            </p>
+          </section>
+        </div>
 
         <div class="stamp-strip">
           <div class="stamp s1">piu ♥ piu</div>
@@ -941,34 +996,38 @@
         </div>
 
         <div class="center-split">
-          <section id="sec-notes" class="notebook-box">
-            <div class="notebook-paper">
-              <div class="notebook-head">
-                <span>✉ bilhetinhos</span>
-                <span id="counter">0/38</span>
-              </div>
+          <div id="sec-notes" class="nav-target-wrap">
+            <section class="notebook-box">
+              <div class="notebook-paper">
+                <div class="notebook-head">
+                  <span>✉ bilhetinhos</span>
+                  <span id="counter">0/38</span>
+                </div>
 
-              <div id="note">a gente nao se aguenta,, (⁄ ⁄&gt;⁄ ⁄&lt;⁄ ⁄)</div>
+                <div id="note">a gente nao se aguenta,, (⁄ ⁄&gt;⁄ ⁄&lt;⁄ ⁄)</div>
 
-              <div class="btn-row">
-                <button class="cute-btn primary" id="note-btn" type="button">puxar bilhete ♡</button>
-                <button class="cute-btn" id="copy-btn" type="button">copiar</button>
-              </div>
+                <div class="btn-row">
+                  <button class="cute-btn primary" id="note-btn" type="button">puxar bilhete ♡</button>
+                  <button class="cute-btn" id="copy-btn" type="button">copiar</button>
+                </div>
 
-              <div class="notebook-head" style="margin-bottom: 4px;">
-                <span>ja abertos (clica)</span>
-                <span id="counter-sub">0/38</span>
+                <div class="notebook-head" style="margin-bottom: 4px;">
+                  <span>ja abertos (clica)</span>
+                  <span id="counter-sub">0/38</span>
+                </div>
+                <div id="note-list"></div>
               </div>
-              <div id="note-list"></div>
-            </div>
-          </section>
+            </section>
+          </div>
 
           <div class="polka-box">
-            <section id="sec-roulette" class="mini-panel roulette">
-              <h3>★ o que fazer hoje?</h3>
-              <div id="pick-out">clica pra sortear um plano &lt;(=w=)&gt;</div>
-              <button class="cute-btn moss" id="pick-btn" type="button" style="width: 100%;">sortear role</button>
-            </section>
+            <div id="sec-roulette" class="nav-target-wrap">
+              <section class="mini-panel roulette">
+                <h3>★ o que fazer hoje?</h3>
+                <div id="pick-out">clica pra sortear um plano &lt;(=w=)&gt;</div>
+                <button class="cute-btn moss" id="pick-btn" type="button" style="width: 100%;">sortear role</button>
+              </section>
+            </div>
 
             <section class="mini-panel lore">
               <h3>✿ guardadinho</h3>
@@ -1145,8 +1204,7 @@
     attachFallback($('banner-img'), 'banner-ninho')
     attachFallback($('icon-img'), 'icone-agapornis')
 
-    ;(() => {
-      const img = $('birb-sprite-img')
+    function bindPiuFallback(img) {
       if (!img) return
       const tries = [
         './piu-sprite.PNG',
@@ -1166,7 +1224,63 @@
           img.onerror = null
         }
       }
-    })()
+    }
+    bindPiuFallback($('birb-sprite-img'))
+
+    // destaque + piu pulando ao navegar pelos cantinhos
+    let activeHighlightWrap = null
+    let highlightTimer = null
+
+    function clearNavHighlight() {
+      clearTimeout(highlightTimer)
+      highlightTimer = null
+      if (!activeHighlightWrap) return
+      activeHighlightWrap.classList.remove('nav-highlight')
+      activeHighlightWrap.querySelector('.nav-piu-hop')?.remove()
+      activeHighlightWrap = null
+    }
+
+    function highlightSection(selectorOrId) {
+      const id = selectorOrId.replace(/^#/, '')
+      const wrap = document.getElementById(id)
+      if (!wrap || !wrap.classList.contains('nav-target-wrap')) return
+
+      clearNavHighlight()
+      activeHighlightWrap = wrap
+      wrap.classList.add('nav-highlight')
+
+      const hopImg = document.createElement('img')
+      hopImg.className = 'nav-piu-hop'
+      hopImg.alt = ''
+      hopImg.setAttribute('aria-hidden', 'true')
+      bindPiuFallback(hopImg)
+      hopImg.src = './piu-sprite.png'
+      wrap.appendChild(hopImg)
+
+      const dismiss = () => clearNavHighlight()
+      wrap.addEventListener('pointerdown', dismiss, { once: true })
+
+      highlightTimer = setTimeout(() => {
+        wrap.removeEventListener('pointerdown', dismiss)
+        clearNavHighlight()
+      }, 2600)
+    }
+
+    document.querySelectorAll('.nav-stack a[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        const hash = link.getAttribute('href')
+        const target = document.querySelector(hash)
+        if (!target) return
+        e.preventDefault()
+        target.scrollIntoView({ behavior: 'smooth', block: 'center' })
+        history.replaceState(null, '', hash)
+        highlightSection(hash)
+      })
+    })
+
+    window.addEventListener('hashchange', () => {
+      if (location.hash) highlightSection(location.hash)
+    })
 
     function tick() {
       const sec = Math.floor(Math.max(0, Date.now() - start) / 1000)
