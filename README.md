@@ -1,12 +1,12 @@
 <div align="center">
 
-`ver 1.0  ✦  lovers  ✦  29/12/26`
+`ver 2.0  ✦  lovers  ✦  29/12/26`
 
 </div>
 
 <table>
   <tr>
-    <td width="24%" valign="top">
+    <td width="26%" valign="top">
 
 **♡ nav**
 - [what is this](#what-is-this)
@@ -18,22 +18,27 @@
 **☆ info**
 - html / css / js
 - github pages
-- cozy terminal vibe
+- 2000s neocities style
+- lovebird & starry purple theme
 
 <br>
 
 **✓ checklist**
-- [x] uptime counter
-- [x] random notes (no repeats)
-- [x] mp3 player
+- [x] live days counter
+- [x] 38 random notes (no repeats)
+- [x] date / plan roulette
+- [x] bottom mp3 player (autoplay)
+- [x] day / night switch
+- [x] pixel art bg, banner & icon
+- [ ] finish `lore.html`
 - [ ] write more notes
 
     </td>
-    <td width="76%" valign="top">
+    <td width="74%" valign="top">
 
-### <a name="what-is-this"></a>our little terminal corner
+### <a name="what-is-this"></a>our little lovebird corner >///<
 
-just a small single-page site i made for me and my girlfriend,, nothing serious just a quiet place with a live counter, notes that dont repeat back to back, and a song playing
+just a small personal site i made for me and my girlfriend,, nothing fancy just a quiet purple pixel-art nest with a live counter, 38 unlockable notes that dont repeat back to back, a little date roulette, day/night mode, and a song playing quietly at the bottom `<(=w=)>`
 
 `♡.｡.:*･ﾟ♡.｡.:*･ﾟ♡.｡.:*･ﾟ♡.｡.:*･ﾟ♡`
 
@@ -41,8 +46,11 @@ just a small single-page site i made for me and my girlfriend,, nothing serious 
 - [lovers](https://d00dl4.github.io/Lovers/)
 
 ### <a name="files"></a>files
-- `index.html` — layout, timer, notes and audio player
+- `index.html` — layout, counter, notes, roulette, theme toggle & bottom player
 - `music.mp3` — the track
+- `bg-agapornis.jpeg` — starry lake pixel art background
+- `banner-ninho.jpeg` — top header banner with the birds
+- `icone-agapornis.jpeg` — little lovebird icon
 
     </td>
   </tr>
@@ -50,6 +58,6 @@ just a small single-page site i made for me and my girlfriend,, nothing serious 
 
 <div align="center">
 
-<sub>`✦ ours  ✦  dont break music.mp3 ✦`</sub>
+<sub>`✦ ours  ✦  dont break music.mp3  ✦  <(=w=)> ✦`</sub>
 
 </div>
