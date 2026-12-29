@@ -160,7 +160,7 @@
 
     body {
       color: var(--ink); font-family: var(--font-body); font-weight: 400; font-size: 17px;
-      line-height: 1.35; letter-spacing: 0.2px; padding: 20px 12px 92px; overflow-x: hidden;
+      line-height: 1.35; letter-spacing: 0.2px; padding: 20px 12px 118px; overflow-x: hidden;
     }
 
     .bg-layer { position: fixed; inset: 0; z-index: 0; background-color: var(--bg-fallback); pointer-events: none; overflow: hidden; }
@@ -372,10 +372,39 @@
     #fill { height: 100%; width: 0; background: linear-gradient(90deg, #a3e635, #fde047, #fb923c, #f472b6); }
     .dock-time { font-family: var(--font-pixel); font-weight: 400; font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; }
 
-    .birb-widget { position: fixed; right: 20px; bottom: 10px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
+    .birb-widget { position: fixed; left: 18px; bottom: 8px; z-index: 30; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; pointer-events: none; will-change: transform; }
     .birb-widget > * { pointer-events: auto; }
 
-    .birb-chat { width: min(86vw, 296px); background: var(--birb-chat-bg); border: 2px solid rgba(253, 224, 71, 0.68); border-radius: 13px; overflow: hidden; box-shadow: 0 5px 0 rgba(8, 4, 22, 0.72), inset 0 0 0 2px rgba(249, 168, 212, 0.14); transform-origin: bottom right; animation: chat-pop 0.16s ease-out; }
+    @media (min-width: 821px) {
+      .birb-widget.walking {
+        animation: piu-walk-bottom 26s ease-in-out infinite;
+      }
+      .birb-widget.walking:hover,
+      .birb-widget.chat-open {
+        animation-play-state: paused;
+      }
+      .birb-widget.walking .birb-stage {
+        animation: birb-stride 0.52s ease-in-out infinite;
+      }
+      .birb-widget.walking.facing-left .birb-sprite-img {
+        transform: scaleX(-1);
+      }
+    }
+
+    @keyframes piu-walk-bottom {
+      0% { transform: translate3d(0, 0, 0); }
+      44% { transform: translate3d(calc(100vw - 245px), 0, 0); }
+      50% { transform: translate3d(calc(100vw - 245px), 0, 0); }
+      94% { transform: translate3d(0, 0, 0); }
+      100% { transform: translate3d(0, 0, 0); }
+    }
+
+    @keyframes birb-stride {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3.5deg); }
+      50% { transform: translate3d(0, -6px, 0) rotate(3.5deg); }
+    }
+
+    .birb-chat { width: min(86vw, 296px); background: var(--birb-chat-bg); border: 2px solid rgba(253, 224, 71, 0.68); border-radius: 13px; overflow: hidden; box-shadow: 0 5px 0 rgba(8, 4, 22, 0.72), inset 0 0 0 2px rgba(249, 168, 212, 0.14); transform-origin: bottom left; animation: chat-pop 0.16s ease-out; }
     .birb-chat[hidden] { display: none; }
     @keyframes chat-pop { from { opacity: 0; transform: scale3d(0.92, 0.92, 1); } to { opacity: 1; transform: scale3d(1, 1, 1); } }
 
@@ -413,9 +442,9 @@
     .birb-hint[hidden] { display: none; }
     @keyframes hint-bob { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(0, -4px, 0); } }
 
-    .birb-btn { position: relative; background: transparent; border: 0; padding: 0; cursor: pointer; width: 164px; height: 164px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; outline: none; user-select: none; }
-    .birb-stage { width: 158px; height: 158px; transform-origin: center bottom; will-change: transform; animation: birb-idle 3.1s ease-in-out infinite; filter: drop-shadow(0 6px 12px rgba(6, 3, 18, 0.72)); }
-    .birb-sprite-img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+    .birb-btn { position: relative; background: transparent; border: 0; padding: 0; cursor: pointer; width: 132px; height: 132px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; outline: none; user-select: none; }
+    .birb-stage { width: 124px; height: 124px; transform-origin: center bottom; will-change: transform; animation: birb-idle 3.1s ease-in-out infinite; filter: drop-shadow(0 6px 12px rgba(6, 3, 18, 0.72)); }
+    .birb-sprite-img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; transition: transform 0.2s ease; }
     .birb-sprite-img.is-fallback { border-radius: 50%; object-fit: cover; border: 3px solid rgba(253, 230, 138, 0.78); }
 
     .birb-btn:hover .birb-stage { animation: birb-waddle 0.62s ease-in-out infinite; }
@@ -423,7 +452,7 @@
     .birb-btn.state-talk .birb-stage { animation: birb-talk 0.3s ease-in-out infinite; }
     .birb-btn.state-happy .birb-stage { animation: birb-happy 0.48s ease-in-out 2; }
 
-    .birb-shadow { width: 92px; height: 12px; background: rgba(8, 4, 20, 0.52); border-radius: 50%; margin-top: -12px; will-change: transform, opacity; animation: shadow-pulse 3.1s ease-in-out infinite; }
+    .birb-shadow { width: 76px; height: 10px; background: rgba(8, 4, 20, 0.52); border-radius: 50%; margin-top: -10px; will-change: transform, opacity; animation: shadow-pulse 3.1s ease-in-out infinite; }
     .birb-btn.state-talk .birb-shadow { animation: shadow-talk 0.3s ease-in-out infinite; }
     .birb-btn.state-happy .birb-shadow { animation: shadow-happy 0.48s ease-in-out 2; }
 
@@ -436,7 +465,7 @@
     @keyframes shadow-talk { 0%, 100% { transform: scale3d(1.06, 1, 1); opacity: 0.6; } 50% { transform: scale3d(0.76, 1, 1); opacity: 0.28; } }
     @keyframes shadow-happy { 0%, 100% { transform: scale3d(1.06, 1, 1); opacity: 0.6; } 45% { transform: scale3d(0.66, 1, 1); opacity: 0.22; } }
 
-    .birb-fx-layer { position: absolute; inset: -16px 0 90px 0; pointer-events: none; overflow: visible; }
+    .birb-fx-layer { position: absolute; inset: -16px 0 80px 0; pointer-events: none; overflow: visible; }
     .birb-fx { position: absolute; font-family: var(--font-pixel); font-weight: 400; font-size: 18px; text-shadow: 0 2px 4px rgba(10, 5, 22, 0.95); will-change: transform, opacity; animation: fx-up 1.1s ease-out forwards; white-space: nowrap; }
     @keyframes fx-up { 0% { opacity: 0; transform: translate3d(0, 8px, 0) scale3d(0.75, 0.75, 1); } 20% { opacity: 1; transform: translate3d(0, -6px, 0) scale3d(1.08, 1.08, 1); } 100% { opacity: 0; transform: translate3d(0, -40px, 0) scale3d(0.92, 0.92, 1); } }
 
@@ -471,8 +500,8 @@
       .music-dock { width: calc(100vw - 16px); bottom: 8px; border-radius: 16px; padding: 7px 10px; gap: 7px; }
       .dock-track { max-width: 84px; font-size: 13.5px; }
 
-      .birb-widget { right: 10px; bottom: 58px; align-items: flex-end; }
-      .birb-chat { width: min(94vw, 340px); margin-bottom: 4px; }
+      .birb-widget { left: auto; right: 10px; bottom: 58px; align-items: flex-end; animation: none !important; }
+      .birb-chat { width: min(94vw, 340px); margin-bottom: 4px; transform-origin: bottom right; }
       .birb-hint { font-size: 12.5px; padding: 3px 9px; margin-bottom: -8px; }
       .birb-btn { width: 92px; height: 92px; }
       .birb-stage { width: 88px; height: 88px; filter: none; }
@@ -507,18 +536,18 @@
   <div class="site-shell">
     <div class="lace-top" aria-hidden="true"></div>
     <div class="window-bar">
-      <div class="window-title">✿ nosso cantinho // dois passarinhos &gt;///&lt;</div>
+      <div class="window-title">✿ nosso cantinho // parte 6 &gt;///&lt;</div>
       <button class="mini-win-btn" id="theme-btn" type="button">aurora</button>
     </div>
 
     <header class="hero-banner">
       <img class="hero-img" id="banner-img" src="./banner-ninho.jpeg" alt="banner com passarinhos nos galhos">
       <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-title"><h1>☆ nosso ninho</h1><p>&lt;(=w=)&gt; um lugarzinho tranquilo so pra gente</p></div>
+      <div class="hero-title"><h1>☆ nosso ninho</h1><p>&lt;(=w=)&gt; um canto q eu fui montando p gnt n perder nada</p></div>
       <div class="hero-pill" id="since">desde --/--/----</div>
     </header>
 
-    <div class="marquee-bar"><span>(≧◡≦) oii &gt;///&lt; choveu roxo ai?? &nbsp;✦&nbsp; segundo travesseiro na parede eh lei &nbsp;✿&nbsp; acai &gt; pizza &nbsp;✦&nbsp; beijinho &gt; brigadeiro &nbsp;✿&nbsp; promete avisar qnd for dormir ta?? &lt;(=w=)&gt;</span></div>
+    <div class="marquee-bar"><span>(≧◡≦) oii &gt;///&lt; choveu roxo ai?? &nbsp;✦&nbsp; stone ocean mode on &nbsp;✿&nbsp; acai &gt; pizza &nbsp;✦&nbsp; beijinho &gt; brigadeiro &nbsp;✿&nbsp; avisa qnd for dormir pfvr &lt;(=w=)&gt;</span></div>
 
     <div class="three-col">
       <aside>
@@ -527,7 +556,7 @@
           <div class="box-body nav-stack">
             <a class="nav-gloss honey" href="#sec-welcome">✿ inicio</a>
             <a class="nav-gloss rose" href="#sec-notes">✉ bilhetinhos</a>
-            <a class="nav-gloss moss" href="#sec-roulette">★ o que fazer</a>
+            <a class="nav-gloss moss" href="#sec-roulette">★ o q fazer</a>
             <a class="nav-gloss sky" href="./lore.html">❀ +pagina</a>
           </div>
         </div>
@@ -538,7 +567,7 @@
             <div class="mini-info-row"><span>doce</span><b>beijinho</b></div>
             <div class="mini-info-row"><span>lanche</span><b>acai</b></div>
             <div class="mini-info-row"><span>carro</span><b>celta branco</b></div>
-            <div class="mini-info-row"><span>parte</span><b>4 ♡</b></div>
+            <div class="mini-info-row"><span>parte</span><b>6 ♡</b></div>
           </div>
         </div>
       </aside>
@@ -546,8 +575,8 @@
       <main>
         <div id="sec-welcome" class="nav-target-wrap">
           <section class="welcome-card">
-            <div class="welcome-title"><span>bem-vindo(a) &gt;///&lt;</span><span>&lt;(=w=)&gt;</span></div>
-            <p class="welcome-text">oii ♡ fiz esse cantinho aqui pra guardar nossas bobeiras, bilhetinhos soltos e tudo aquilo que a gente acaba rindo depois. nao tem pressa nenhuma aqui dentro,, eh so puxar um bilhete e ficar de boa (´｡• ω •｡`)</p>
+            <div class="welcome-title"><span>oii &gt;///&lt;</span><span>&lt;(=w=)&gt;</span></div>
+            <p class="welcome-text">so um canto q eu fui montando p gnt n perder nada, sem frescura. abre os bilhete, roda o role e fica de boa (´｡• ω •｡`)</p>
             <div class="pixel-divider">
               <span>☆ ✿</span>
               <svg class="mini-birb" aria-hidden="true"><use href="#agapornis-mini"/></svg>
@@ -555,12 +584,12 @@
               <svg class="mini-birb flip" aria-hidden="true"><use href="#agapornis-mini"/></svg>
               <span>✿ ☆</span>
             </div>
-            <p class="welcome-text" style="margin-bottom:0;"><b>coisinhas que eu nao esqueco:</b> tudo comecou numa ida aleatoria nas americanas, torta de limao com batata na airfryer, sunny mandando piu e um agapornis pousando num celta branco.</p>
+            <p class="welcome-text" style="margin-bottom:0;"><b>lore q n apaga:</b> ida aleatoria na zion, torta de limao c/ batata na airfryer, sunny mandando piu e um agapornis pousando num celta branco.</p>
           </section>
         </div>
 
         <div class="stamp-strip">
-          <div class="stamp s1">piu ♥ piu</div><div class="stamp s2">choveu roxo</div><div class="stamp s3">sunny &lt;3</div><div class="stamp s4">acai &gt; pizza</div>
+          <div class="stamp s1">piu ♥ piu</div><div class="stamp s2">parte 6</div><div class="stamp s3">sunny &lt;3</div><div class="stamp s4">acai &gt; pizza</div>
         </div>
 
         <div class="center-split">
@@ -568,12 +597,12 @@
             <section class="notebook-box">
               <div class="notebook-paper">
                 <div class="notebook-head"><span>✉ bilhetinhos</span><span id="counter">0/38</span></div>
-                <div id="note">a gente nao se aguenta,, (⁄ ⁄&gt;⁄ ⁄&lt;⁄ ⁄)</div>
+                <div id="note">a gnt n se aguenta,, (⁄ ⁄&gt;⁄ ⁄&lt;⁄ ⁄)</div>
                 <div class="btn-row">
                   <button class="cute-btn primary" id="note-btn" type="button">puxar bilhete ♡</button>
                   <button class="cute-btn" id="copy-btn" type="button">copiar</button>
                 </div>
-                <div class="notebook-head" style="margin-bottom:4px;"><span>ja abertos (clica)</span><span id="counter-sub">0/38</span></div>
+                <div class="notebook-head" style="margin-bottom:4px;"><span>ja abriu (clica)</span><span id="counter-sub">0/38</span></div>
                 <div id="note-list"></div>
               </div>
             </section>
@@ -582,15 +611,15 @@
           <div class="polka-box">
             <div id="sec-roulette" class="nav-target-wrap">
               <section class="mini-panel roulette">
-                <h3>★ o que fazer hoje?</h3>
-                <div id="pick-out">clica pra sortear um plano &lt;(=w=)&gt;</div>
+                <h3>★ q q a gnt faz hj?</h3>
+                <div id="pick-out">clica ai p sortear um bgl &lt;(=w=)&gt;</div>
                 <button class="cute-btn moss" id="pick-btn" type="button" style="width:100%;">sortear role</button>
               </section>
             </div>
             <section class="mini-panel lore">
               <h3>✿ guardadinho</h3>
               <div class="mini-lore">
-                <div>♡ americanas → comeco de tudo</div><div>♡ palha italiana nota maxima</div><div>♡ chocotone oficial do fim do ano</div><div>♡ uma blusa da jolyne e um plano</div>
+                <div>♡ zion → comeco de td</div><div>♡ palha italiana 10/10</div><div>♡ chocotone oficial fim d ano</div><div>♡ jolyne + golfinho no plano</div>
               </div>
             </section>
           </div>
@@ -599,7 +628,7 @@
 
       <aside>
         <div class="avatar-lace">
-          <div class="avatar-badge">♡ agapornis ♡</div>
+          <div class="avatar-badge">♡ parte 6 ♡</div>
           <img id="icon-img" src="./icone-agapornis.jpeg" alt="agapornis pixel art">
           <div class="avatar-cap">&gt;///&lt; piu piu</div>
         </div>
@@ -612,7 +641,7 @@
           <div class="box-head">♡ promessinhas ♡</div>
           <div class="box-body">
             <ul class="todo-list">
-              <li>✿ avisar qnd for dormir</li><li>✿ esperar o gyro spawnar</li><li>✿ ver tokyo revengers</li><li>✿ resolver o leite condensado</li><li>✿ your reality no piano</li>
+              <li>✿ avisar qnd for dormir</li><li>✿ maratona stone ocean</li><li>✿ ver tokyo revengers</li><li>✿ resolver o leite condensado</li><li>✿ your reality no piano</li>
             </ul>
           </div>
         </div>
@@ -621,7 +650,7 @@
 
     <footer class="site-footer">
       <svg class="mini-birb" aria-hidden="true"><use href="#agapornis-mini"/></svg>
-      <span>feito com carinho so pra gente &lt;(=w=)&gt; ♡ agapornis</span>
+      <span>feito na mao p gnt &lt;(=w=)&gt; ♡ parte 6</span>
       <svg class="mini-birb flip" aria-hidden="true"><use href="#agapornis-mini"/></svg>
     </footer>
   </div>
@@ -629,12 +658,12 @@
   <div class="music-dock" id="music-dock" aria-label="player de musica">
     <button class="dock-btn" id="play-btn" type="button">tocar</button>
     <div class="dock-track" id="title">♫ A new kind of love</div>
-    <div id="bar" title="clica pra pular"><div id="fill"></div></div>
+    <div id="bar" title="clica p pular"><div id="fill"></div></div>
     <div class="dock-time" id="time">00:00</div>
     <audio id="audio" preload="auto" autoplay loop></audio>
   </div>
 
-  <div class="birb-widget" id="birb-widget" aria-label="agapornis interagivel">
+  <div class="birb-widget walking" id="birb-widget" aria-label="agapornis interagivel">
     <div class="birb-chat" id="birb-chat" hidden>
       <div class="birb-chat-head">
         <div class="birb-name"><span class="birb-dot offline" id="birb-dot"></span><span>piu.px</span></div>
@@ -645,24 +674,24 @@
         </div>
       </div>
       <div class="birb-cfg" id="birb-cfg" hidden>
-        <label>OpenRouter API Key (opcional — offline ja responde!)<input type="password" id="birb-key-input" placeholder="sk-or-v1-..." autocomplete="off"></label>
+        <label>OpenRouter key (opcional, offline ja responde)<input type="password" id="birb-key-input" placeholder="sk-or-v1-..." autocomplete="off"></label>
         <label>Modelo<input type="text" id="birb-model-input" placeholder="deepseek/deepseek-chat" autocomplete="off"></label>
         <div class="birb-cfg-row">
           <button class="cute-btn primary cfg-sm" id="birb-save-cfg" type="button">salvar</button>
           <button class="cute-btn cfg-sm" id="birb-clear-cfg" type="button">limpar</button>
         </div>
-        <div class="birb-cfg-note">sem worker ou chave ele responde direitinho no modo offline &lt;(=w=)&gt;</div>
+        <div class="birb-cfg-note">sem chave ele segue no modo bobo offline &lt;(=w=)&gt;</div>
       </div>
       <div class="birb-msgs" id="birb-msgs"></div>
       <form class="birb-form" id="birb-form">
-        <input class="birb-input" id="birb-input" type="text" maxlength="160" placeholder="fala com o piu..." autocomplete="off">
+        <input class="birb-input" id="birb-input" type="text" maxlength="160" placeholder="fala c o piu..." autocomplete="off">
         <button class="birb-send" id="birb-send" type="submit">piu</button>
       </form>
     </div>
 
     <div class="birb-actor">
       <div class="birb-hint" id="birb-hint">piu? fala cmg</div>
-      <button class="birb-btn" id="birb-btn" type="button" title="clica no agapornis">
+      <button class="birb-btn" id="birb-btn" type="button" title="clica no bicho">
         <div class="birb-fx-layer" id="birb-fx-layer" aria-hidden="true"></div>
         <div class="birb-stage"><img class="birb-sprite-img" id="birb-sprite-img" src="./piu-sprite.png" alt="agapornis Piu"></div>
         <div class="birb-shadow" aria-hidden="true"></div>
@@ -674,21 +703,36 @@
     const start = new Date('2026-10-11T00:00:00')
     const track = { name: 'A new kind of love', src: './music.mp3' }
     const notes = [
-      'um agapornis pousando num celta branco <(=w=)>', 'choveu roxo ai?? juro q apontei pro ceu >///<', 'parte 4: inquebraveis.',
-      'se eu perdesse a memoria ia escolher vc dnv (⁄ ⁄>⁄ ⁄<⁄ ⁄)', 'excecao oficial da lista de nao mexe.', 'prometo nao mandar 3 audios seguidos.. talvez.',
-      'prioridade: esperar o gyro spawnar.', 'o segundo travesseiro na parede nao eh opcional.', 'im speaking english very badly ^_^',
-      'torta de limao e batata na airfryer.', 'deixando a mecha combinando salva na memoria.', 'sunny mandou um piu.',
-      'a gente ainda nao resolveu o leite condensado na panela.', 'beijinho > brigadeiro.', 'pizza? nao, acai.',
-      'your reality no piano ta na lista.', 'tokyo revengers pendente mais uma vez.', 'fighting gold ou nada.',
-      'promessa oficial de avisar qnd for dormir.', 'nao precisa ser weather report pra mudar o clima.', 'seguranca maxima ativada.',
-      'hmph. (traducao: to com saudade >///<)', 'o contrato ainda ta de pe.', 'duas rotinas diferentes, o mesmo lado.',
-      'ate nos dias corridos eu quero achar um tempinho pra vc.', 'sem script dessa vez.', 'nunca foi so "gosto bastante".',
-      'o baralho nao eh fbi, mas quase.', 'tudo comecou numa ida aleatoria nas americanas.', 'cabelo de anime aprovado pela vovo.',
-      'reencarnar em um agapornis e continuar voltando <(=w=)>', 'nem todo dia precisa ser perfeito pra valer a pena.', 'chocotone oficial do fim do ano.',
-      'eu tbm te amo mais q tudo >///<', 'palha italiana com nota maxima.', 'um tempinho so nosso, sem pressa.',
-      'uma blusa da jolyne e um plano.', 'a gente se soltou e eu gostei.'
+      'um agapornis pousando num celta branco <(=w=)>', 'choveu roxo ai?? juro q apontei p ceu >///<', 'parte 6: stone ocean.',
+      'se perdesse a memoria ia escolher vc dnv (⁄ ⁄>⁄ ⁄<⁄ ⁄)', 'excecao oficial d n mexe.', 'prometo n mandar 3 audio seguidos.. talvez.',
+      'prioridade: rever o final da parte 6.', 'jolyne + golfinho n eh opcional.', 'my english is very bad ^_^',
+      'torta d limao c/ batata na airfryer.', 'mecha combinando salva na cabeca.', 'sunny mandou piu.',
+      'ainda n resolvemos o leite condensado.', 'beijinho > brigadeiro.', 'pizza? n, acai.',
+      'your reality no piano ta na lista.', 'tokyo revengers pendente dnv.', 'weather report on.',
+      'promessa: avisar qnd for dormir.', 'pucci q se cuide da chuva.', 'seguranca maxima on.',
+      'hmph (trad: saudade >///<)', 'contrato ainda d pe.', 'rotinas tortas, msm lado.',
+      'msm corrido quero achar 1 tempinho p vc.', 'sem roteiro hj.', 'nunca foi so "gosto bastante".',
+      'baralho n eh fbi mas quase.', 'tudo comecou numa ida aleatoria na zion.', 'cabelo d anime aprovado pela vo.',
+      'virar agapornis e voltar msm assim <(=w=)>', 'nem td dia eh perfeito e ta td bem.', 'chocotone oficial fim d ano.',
+      'tb te amo p caramba >///<', 'palha italiana nota max.', 'tempo s/ pressa.',
+      'stone free no plano.', 'a gnt se soltou e ficou bom.'
     ]
-    const picks = ['acai + conversa sem pressa >///<', 'torta de limao & batata na airfryer', 'episodio de anime + cobertor <(=w=)>', 'chamada curta so pra ver o rosto', 'planejar o proximo role no celta']
+    const picks = [
+      'acai + papo torto >///<',
+      'torta d limao & batata na airfryer',
+      'ep d stone ocean + cobertor <(=w=)>',
+      'call rapida so p ver o rosto',
+      'planejar role no celta',
+      'passar na zion sem comprar nada',
+      'palha italiana + filme ruim',
+      'fazer beijinho e errar o ponto',
+      'tocar your reality no piano',
+      'maratona d tokyo revengers',
+      'olhar o ceu qnd chover roxo',
+      '2o travesseiro na parede + soneca',
+      'mandar 3 audio seguidos p irritar',
+      'chocotone fora d epoca'
+    ]
 
     const $ = id => document.getElementById(id)
     const pad = n => String(n).padStart(2, '0')
@@ -753,7 +797,8 @@
     let activeHighlightWrap = null, highlightTimer = null
     function clearNavHighlight() { clearTimeout(highlightTimer); highlightTimer = null; if (!activeHighlightWrap) return; activeHighlightWrap.classList.remove('nav-highlight'); activeHighlightWrap.querySelector('.nav-piu-hop')?.remove(); activeHighlightWrap = null }
     function highlightSection(selectorOrId) {
-      const wrap = document.getElementById(selectorOrId.replace(/^#/, ''))
+      const id = selectorOrId.replace(/^#/, '')
+      const wrap = document.getElementById(id)
       if (!wrap || !wrap.classList.contains('nav-target-wrap')) return
       clearNavHighlight(); activeHighlightWrap = wrap; wrap.classList.add('nav-highlight')
       const hopImg = document.createElement('img'); hopImg.className = 'nav-piu-hop'; hopImg.alt = ''; hopImg.setAttribute('aria-hidden', 'true'); bindPiuFallback(hopImg); hopImg.src = './piu-sprite.png'; wrap.appendChild(hopImg)
@@ -789,8 +834,8 @@
     counterEl.textContent = `0/${notes.length}`; counterSubEl.textContent = `0/${notes.length}`
 
     function refillPool() { pool = notes.map((_, i) => i); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] } if (pool.length > 1 && pool[pool.length - 1] === current) [pool[0], pool[pool.length - 1]] = [pool[pool.length - 1], pool[0]] }
-    $('note-btn').onclick = () => { if (!notes.length) return; if (!pool.length) refillPool(); const next = pool.pop(); unlocked.add(next); showNote(next); playSoftChirp('happy'); $('note-btn').textContent = unlocked.size === notes.length ? 'ler dnv (abriu tudo) <(=w=)>' : 'puxar outro ♡' }
-    $('copy-btn').onclick = () => { const tag = current >= 0 ? `[bilhete #${pad(current + 1)}] ` : ''; navigator.clipboard?.writeText(tag + $('note').textContent).catch(() => {}); $('copy-btn').textContent = 'copiado!'; playSoftChirp('piu'); setTimeout(() => { $('copy-btn').textContent = 'copiar' }, 1200) }
+    $('note-btn').onclick = () => { if (!notes.length) return; if (!pool.length) refillPool(); const next = pool.pop(); unlocked.add(next); showNote(next); playSoftChirp('happy'); $('note-btn').textContent = unlocked.size === notes.length ? 'ler dnv (abriu td) <(=w=)>' : 'puxar outro ♡' }
+    $('copy-btn').onclick = () => { const tag = current >= 0 ? `[bilhete #${pad(current + 1)}] ` : ''; navigator.clipboard?.writeText(tag + $('note').textContent).catch(() => {}); $('copy-btn').textContent = 'foi!'; playSoftChirp('piu'); setTimeout(() => { $('copy-btn').textContent = 'copiar' }, 1200) }
     let lastPick = -1
     $('pick-btn').onclick = () => { let idx = Math.floor(Math.random() * picks.length); if (picks.length > 1 && idx === lastPick) idx = (idx + 1) % picks.length; lastPick = idx; const out = $('pick-out'); out.textContent = picks[idx]; out.classList.remove('pop'); void out.offsetWidth; out.classList.add('pop'); playSoftChirp('happy') }
     $('theme-btn').onclick = () => { const on = document.body.classList.toggle('aurora'); $('theme-btn').textContent = on ? 'noite' : 'aurora'; playSoftChirp('piu') }
@@ -798,7 +843,7 @@
     const audio = $('audio'), musicDock = $('music-dock'); audio.src = track.src; audio.volume = 0.65; $('title').textContent = '♫ ' + track.name
     function tryAutoplay() { const p = audio.play(); if (p?.catch) p.catch(() => { const cleanup = () => { window.removeEventListener('pointerdown', unlock); window.removeEventListener('keydown', unlock) }; const unlock = e => { cleanup(); if (e.target?.closest?.('#play-btn')) return; audio.play().catch(() => {}) }; window.addEventListener('pointerdown', unlock); window.addEventListener('keydown', unlock) }) }
     tryAutoplay()
-    $('play-btn').onclick = e => { e.stopPropagation(); if (audio.paused) audio.play().catch(() => $('title').textContent = 'musica n encontrada'); else audio.pause() }
+    $('play-btn').onclick = e => { e.stopPropagation(); if (audio.paused) audio.play().catch(() => $('title').textContent = 'cad o mp3??'); else audio.pause() }
     audio.onplay = () => { $('play-btn').textContent = 'pausar'; musicDock.classList.add('playing') }
     audio.onpause = () => { $('play-btn').textContent = 'tocar'; musicDock.classList.remove('playing') }
     audio.onloadedmetadata = () => $('time').textContent = fmt(audio.duration)
@@ -808,17 +853,37 @@
     const BIRB_CONFIG = {
       defaultModel: 'deepseek/deepseek-chat', endpoint: 'https://openrouter.ai/api/v1/chat/completions', proxyUrl: 'https://lovers.joaoricardojr789.workers.dev',
       maxHistory: 6, storageKey: 'piu_or_key', storageModel: 'piu_or_model',
-      systemPrompt: 'voce eh um agapornis amarelo e verde pequenininho e meio burrinho chamado Piu, morando num site de um casal. fale sempre em portugues bem informal, tudo minusculo, frases curtinhas (no maximo 1 ou 2 frases curtas), doce, meio distraido e confuso com coisas dificeis (se perguntarem algo complicado voce entende errado e pensa em semente, acai, beijinho, segundo travesseiro, celta branco ou chuva roxa). use uns pius ou kaomojis fofos de vez em quando tipo "piu!", "o.o", "<(=w=)>", ">///<". nunca diga que eh ia.'
+      systemPrompt: 'voce eh um agapornis amarelo e verde pequenininho e meio burrinho chamado Piu, morando num site de um casal. fale sempre em portugues bem informal, tudo minusculo, frases curtinhas (no maximo 1 ou 2 frases curtas), doce, meio distraido e confuso com coisas dificeis (se perguntarem algo complicado voce entende errado e pensa em semente, acai, beijinho, stone ocean, celta branco ou chuva roxa). use uns pius ou kaomojis fofos de vez em quando tipo "piu!", "o.o", "<(=w=)>", ">///<". nunca diga que eh ia.'
     }
-    const birbBtn = $('birb-btn'), birbChat = $('birb-chat'), birbHint = $('birb-hint'), birbMsgs = $('birb-msgs'), birbForm = $('birb-form'), birbInput = $('birb-input'), birbSend = $('birb-send'), birbDot = $('birb-dot'), birbCfg = $('birb-cfg'), birbKeyInput = $('birb-key-input'), birbModelInput = $('birb-model-input'), birbFxLayer = $('birb-fx-layer')
+    const birbWidget = $('birb-widget'), birbBtn = $('birb-btn'), birbChat = $('birb-chat'), birbHint = $('birb-hint'), birbMsgs = $('birb-msgs'), birbForm = $('birb-form'), birbInput = $('birb-input'), birbSend = $('birb-send'), birbDot = $('birb-dot'), birbCfg = $('birb-cfg'), birbKeyInput = $('birb-key-input'), birbModelInput = $('birb-model-input'), birbFxLayer = $('birb-fx-layer')
     let birbHistory = [], birbStateTimer = null, birbBusy = false
     const birbMem = { turns: 0, mentions: new Set(), lastTopic: '' }
+
+    let lastWalkX = 0
+    const walkLoop = () => {
+      if (window.innerWidth <= 820) {
+        birbWidget.classList.remove('facing-left')
+        requestAnimationFrame(walkLoop)
+        return
+      }
+      const x = birbWidget.getBoundingClientRect().left
+      if (Math.abs(x - lastWalkX) > 0.6) {
+        birbWidget.classList.toggle('facing-left', x < lastWalkX)
+        lastWalkX = x
+      }
+      requestAnimationFrame(walkLoop)
+    }
+    requestAnimationFrame(walkLoop)
+
+    const syncChatState = () => {
+      birbWidget.classList.toggle('chat-open', !birbChat.hidden)
+    }
 
     const readStore = k => { try { return localStorage.getItem(k) || '' } catch { return '' } }
     const writeStore = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k) } catch {} }
     const getApiKey = () => readStore(BIRB_CONFIG.storageKey).trim()
     const getModel = () => readStore(BIRB_CONFIG.storageModel).trim() || BIRB_CONFIG.defaultModel
-    const syncBirbStatus = () => { const on = Boolean(BIRB_CONFIG.proxyUrl.trim() || getApiKey()); birbDot.classList.toggle('offline', !on); birbDot.title = on ? `online via ${getModel()}` : 'modo offline fofo ativo' }
+    const syncBirbStatus = () => { const on = Boolean(BIRB_CONFIG.proxyUrl.trim() || getApiKey()); birbDot.classList.toggle('offline', !on); birbDot.title = on ? `online (${getModel()})` : 'modo bobo offline' }
     const setBirbState = (state, ms) => { clearTimeout(birbStateTimer); birbBtn.classList.remove('state-think', 'state-talk', 'state-happy'); if (state) birbBtn.classList.add(`state-${state}`); if (ms) birbStateTimer = setTimeout(() => birbBtn.classList.remove('state-think', 'state-talk', 'state-happy'), ms) }
     const spawnFx = (symbols, colors) => { const maxX = birbBtn.clientWidth ? Math.max(24, birbBtn.clientWidth - 36) : 64; symbols.forEach((sym, idx) => setTimeout(() => { const el = document.createElement('span'); el.className = 'birb-fx'; el.textContent = sym; el.style.left = `${14 + Math.random() * maxX}px`; el.style.bottom = `${6 + Math.random() * 18}px`; el.style.color = colors[idx % colors.length]; birbFxLayer.appendChild(el); setTimeout(() => el.remove(), 1120) }, idx * 130)) }
     const addBirbMsg = (role, text) => { const el = document.createElement('div'); el.className = `birb-msg ${role}`; el.textContent = text; birbMsgs.appendChild(el); birbMsgs.scrollTop = birbMsgs.scrollHeight; return el }
@@ -827,21 +892,21 @@
     function offlineSmartReply(raw) {
       const t = raw.toLowerCase().trim(); birbMem.turns += 1
       const rules = [
-        { tag: 'oi', re: /\b(oi|ola|oii|eai|eae|bom dia|boa tarde|boa noite)\b/, lines: ['piu!! oii o.o trouxe semente ou so vim dar oi msm?', 'oiie >///< bati a asa de felicidade aqui no ninho!', 'piu? vc voltou!! ja tava contando os segundos no relogio <(=w=)>'] },
-        { tag: 'acai', re: /(acai|fome|comida|comer|lanche|pizza|airfryer|batata)/, lines: ['acai?? onde?? meu cerebro tem 2 penas mas entendi acai <(=w=)>', 'hmm batata na airfryer + acai eh covardia,, separa um tiquinho pro piu!', 'piu! se cair tigela roxa no chao eu defendo com a vida o.o'] },
-        { tag: 'doce', re: /(beijinho|brigadeiro|doce|torta|chocotone|palha|leite condensado)/, lines: ['beijinho > tudo!! mas n da chocolate pro passarinho pfvr o.o', 'leite condensado na panela exige coragem,, eu so fico de olho piu!', 'palha italiana nota maxima!! juro q vi uma estrelinha so de ler >///<'] },
-        { tag: 'amor', re: /(amo|carinho|fofo|lindo|saudade|te amo|nenem|vida)/, lines: ['piu piu!! >///< fiquei vermelho debaixo da pena amarela', 'aahhh <(=w=)> manda mais carinho q o ninho fica quentinho!', 'tb sinto saudade,, ate qnd vcs nao falam comigo eu fico piando ♡'] },
-        { tag: 'roxo', re: /(roxo|chuva|ceu|estrela|aurora|noite)/, lines: ['choveu roxo?? se cair uva eu como tudo piu!', 'o ceu hoje ta combinando com o cantinho,, olha q lindo o.o'] },
-        { tag: 'celta', re: /(celta|carro|role|sair|passear)/, lines: ['vrum vrum,, eu dirijo o celta branco se alcancar o pedal <(=w=)>', 'bora de role!! prometo n sujar o vidro de bicada >///<'] },
-        { tag: 'lore', re: /(sunny|gyro|jojo|jolyne|tokyo|piano|americanas)/, lines: ['piu o.o sunny me olhou torto,, to escondido atras do botao', 'se o gyro spawnar me avisa q eu dou um piu de torcida <(=w=)>', 'your reality no piano ja da vontade de dormir agarradinho ♪'] },
-        { tag: 'sono', re: /(dormir|sono|cansad|cama|travesseiro)/, lines: ['segundo travesseiro na parede eh lei!! vai descansar q eu guardo o ninho <(=w=)>', 'ja vai?? avisa antes de dormir ta,, senao eu fico piando baixo'] },
-        { tag: 'musica', re: /(musica|som|tocar|pausar|loop)/, lines: ['♫ piu piu no ritmo do loop!! da pra dancar de pezinho', 'se a musica pausar eu canto no lugar: piu piu piu ♪'] },
-        { tag: 'triste', re: /(triste|chora|chorar|mal|ansios|estress|raiva)/, lines: ['vem ca >///< ponho a asa em volta e mando embora esse dia chato', 'respira fundo com o piu,, inspiira... piuu... expira ♡'] },
-        { tag: 'pergunta', re: /\?/, lines: ['hmm.. essa pergunta eh mto dificil pra minha cabecinha,, tenta me oferecer girassol o.o', 'meu palpite oficial eh: sim, com certeza, talvez <(=w=)>'] }
+        { tag: 'oi', re: /\b(oi|ola|oii|eai|eae|bom dia|boa tarde|boa noite)\b/, lines: ['piu!! oii o.o trouxe semente ou so veio dar oi msm?', 'oiie >///< bati a asa aq no ninho', 'piu? vc voltou!! ja tava olhando o relogio <(=w=)>'] },
+        { tag: 'acai', re: /(acai|fome|comida|comer|lanche|pizza|airfryer|batata)/, lines: ['acai?? onde?? meu cerebro tem 2 pena mas entendi acai <(=w=)>', 'batata na airfryer + acai eh covardia,, guarda 1 tiquinho p piu', 'piu! se cair tigela roxa eu defendo o.o'] },
+        { tag: 'doce', re: /(beijinho|brigadeiro|doce|torta|chocotone|palha|leite condensado)/, lines: ['beijinho > td!! mas n da choc p passarinho pfvr o.o', 'leite condensado na panela eh coragem,, so fico d olho piu!', 'palha italiana 10/10,, vi estrela aq >///<'] },
+        { tag: 'amor', re: /(amo|carinho|fofo|lindo|saudade|te amo|nenem|vida)/, lines: ['piu piu!! >///< fiquei vermelho debaixo da pena', 'aahhh <(=w=)> manda + carinho q o ninho esquenta', 'tb sinto sdd,, msm qnd vcs n falam eu fico piando ♡'] },
+        { tag: 'roxo', re: /(roxo|chuva|ceu|estrela|aurora|noite)/, lines: ['choveu roxo?? se cair uva eu como td piu!', 'ceu hj ta combinando c o cantinho,, o.o'] },
+        { tag: 'celta', re: /(celta|carro|role|sair|passear)/, lines: ['vrum vrum,, dirijo o celta branco se alcancar o pedal <(=w=)>', 'bora d role!! prometo n sujar o vidro >///<'] },
+        { tag: 'lore', re: /(sunny|stone ocean|jolyne|pucci|weather|tokyo|piano|zion)/, lines: ['piu o.o sunny me olhou torto,, escondi atras do botao', 'stone ocean eh brabo dms,, jolyne n arrego <(=w=)>', 'your reality no piano da vontade d dormir ♪'] },
+        { tag: 'sono', re: /(dormir|sono|cansad|cama|travesseiro)/, lines: ['ja vai?? avisa qnd for dormir ta,, senao fico piando', 'vai descansar q o ninho fica seguro <(=w=)>'] },
+        { tag: 'musica', re: /(musica|som|tocar|pausar|loop)/, lines: ['♫ piu piu no ritmo do loop!!', 'se pausar eu canto no lugar: piu piu ♪'] },
+        { tag: 'triste', re: /(triste|chora|chorar|mal|ansios|estress|raiva)/, lines: ['vem ca >///< ponho a asa e espanto esse dia chato', 'respira c o piu,, inspiira... piuu... expira ♡'] },
+        { tag: 'pergunta', re: /\?/, lines: ['hmm.. dificil p minha cabeca,, manda girassol o.o', 'palpite oficial: s, ctz, talvez <(=w=)>'] }
       ]
       for (const r of rules) if (r.re.test(t)) { birbMem.mentions.add(r.tag); return pickLine(r.lines, r.tag) }
-      if (birbMem.turns % 4 === 0 && birbMem.mentions.size) return `ainda pensando nisso de "${[...birbMem.mentions].slice(-1)[0]}"... mais um piu pra conta <(=w=)>`
-      return pickLine(['piu! n entendi metade mas concordo 100% <(=w=)>', 'o.o pisca pisca... desculpa tava olhando uma estrelinha ali', 'hmph.. traduz em idioma de passarinho (semente)', 'piu? acho q meu unico neuronio saiu pra tomar acai', 'fala dnv q eu tava arrumando a pena da asa >///<', 'sei n em,, mas parece coisa de segundo travesseiro na parede'], 'geral')
+      if (birbMem.turns % 4 === 0 && birbMem.mentions.size) return `ainda nisso d "${[...birbMem.mentions].slice(-1)[0]}"... +1 piu <(=w=)>`
+      return pickLine(['piu! n entendi metade mas concordo <(=w=)>', 'o.o pisca... tava olhando estrela', 'hmph.. traduz p idioma d passarinho', 'piu? acho q meu unico neuronio foi tomar acai', 'fala dnv q tava arrumando a asa >///<', 'sei n,, parece coisa d stone ocean'], 'geral')
     }
 
     async function askBirb(userText) {
@@ -858,15 +923,24 @@
       } catch { return offlineSmartReply(userText) }
     }
 
-    function openBirbChat() { birbChat.hidden = false; birbHint.hidden = true; if (!birbMsgs.children.length) addBirbMsg('bot', 'piu! <(=w=)> eu sou meio burrinho mas sei ouvir,, fala cmg!'); setBirbState('happy', 920); spawnFx(['piu!', '✿'], ['#fde68a', '#f9a8d4']); playSoftChirp('happy'); birbInput.focus() }
-    birbBtn.onclick = () => { if (birbChat.hidden) openBirbChat(); else { setBirbState('happy', 920); spawnFx(['♥', 'piu!'], ['#f9a8d4', '#fde68a']); playSoftChirp('happy') } }
-    birbHint.onclick = openBirbChat; $('birb-close-btn').onclick = () => { birbChat.hidden = true; birbCfg.hidden = true }
-    $('birb-pet-btn').onclick = () => { setBirbState('happy', 950); spawnFx(['♥', '♥', '♪'], ['#f9a8d4', '#fde68a', '#bbf7d0']); playSoftChirp('happy'); addBirbMsg('bot', ['piu piu!! faz mais >///<', 'eita coceguinha na cabeca <(=w=)>', 'desbloqueou modo bolinha fofa!!'][Math.floor(Math.random() * 3)]) }
+    function openBirbChat() { birbChat.hidden = false; syncChatState(); birbHint.hidden = true; if (!birbMsgs.children.length) addBirbMsg('bot', 'piu! <(=w=)> sou meio lesado mas escuto,, fala ai'); setBirbState('happy', 920); spawnFx(['piu!', '✿'], ['#fde68a', '#f9a8d4']); playSoftChirp('happy'); birbInput.focus() }
+    birbBtn.onclick = () => {
+      if (!birbChat.hidden) {
+        birbChat.hidden = true
+        birbCfg.hidden = true
+        syncChatState()
+        playSoftChirp('piu')
+        return
+      }
+      openBirbChat()
+    }
+    birbHint.onclick = openBirbChat; $('birb-close-btn').onclick = () => { birbChat.hidden = true; birbCfg.hidden = true; syncChatState() }
+    $('birb-pet-btn').onclick = () => { setBirbState('happy', 950); spawnFx(['♥', '♥', '♪'], ['#f9a8d4', '#fde68a', '#bbf7d0']); playSoftChirp('happy'); addBirbMsg('bot', ['piu piu!! faz dnv >///<', 'eita cocega na cabeca <(=w=)>', 'modo bolinha on!!'][Math.floor(Math.random() * 3)]) }
     $('birb-cfg-btn').onclick = () => { birbCfg.hidden = !birbCfg.hidden; if (!birbCfg.hidden) { birbKeyInput.value = getApiKey(); birbModelInput.value = getModel() } }
-    $('birb-save-cfg').onclick = () => { writeStore(BIRB_CONFIG.storageKey, birbKeyInput.value.trim()); writeStore(BIRB_CONFIG.storageModel, birbModelInput.value.trim() || BIRB_CONFIG.defaultModel); syncBirbStatus(); birbCfg.hidden = true; setBirbState('happy', 920); spawnFx(['★', 'piu!'], ['#fde68a', '#bae6fd']); addBirbMsg('bot', getApiKey() ? 'salvei a chave local! meu cerebro cresceu 1 pixel o.o' : 'sem chave local,, sigo no modo offline fofo!') }
-    $('birb-clear-cfg').onclick = () => { writeStore(BIRB_CONFIG.storageKey, ''); birbKeyInput.value = ''; birbHistory = []; syncBirbStatus(); addBirbMsg('bot', 'limpei a chave local,, voltei pro modo offline fofo <(=w=)>') }
+    $('birb-save-cfg').onclick = () => { writeStore(BIRB_CONFIG.storageKey, birbKeyInput.value.trim()); writeStore(BIRB_CONFIG.storageModel, birbModelInput.value.trim() || BIRB_CONFIG.defaultModel); syncBirbStatus(); birbCfg.hidden = true; setBirbState('happy', 920); spawnFx(['★', 'piu!'], ['#fde68a', '#bae6fd']); addBirbMsg('bot', getApiKey() ? 'salvei a key local! o.o' : 'sem key,, sigo offline msm!') }
+    $('birb-clear-cfg').onclick = () => { writeStore(BIRB_CONFIG.storageKey, ''); birbKeyInput.value = ''; birbHistory = []; syncBirbStatus(); addBirbMsg('bot', 'limpei,, voltei p offline <(=w=)>') }
     birbForm.onsubmit = async e => { e.preventDefault(); const text = birbInput.value.trim(); if (!text || birbBusy) return; birbInput.value = ''; birbBusy = true; birbSend.disabled = true; addBirbMsg('user', text); const thinkingEl = addBirbMsg('bot', 'piu... ?'); setBirbState('think'); spawnFx(['?'], ['#bae6fd']); try { const reply = await askBirb(text); thinkingEl.textContent = reply; setBirbState('talk', 1500); spawnFx(['♪', 'piu'], ['#fde68a', '#f9a8d4']); playSoftChirp('piu') } finally { birbMsgs.scrollTop = birbMsgs.scrollHeight; birbBusy = false; birbSend.disabled = false; birbInput.focus() } }
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !birbChat.hidden) { birbChat.hidden = true; birbCfg.hidden = true } })
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !birbChat.hidden) { birbChat.hidden = true; birbCfg.hidden = true; syncChatState() } })
     setInterval(() => { if (birbChat.hidden && !birbBusy) spawnFx([Math.random() < 0.5 ? '♪' : '✿'], ['#fde68a', '#bbf7d0']) }, 16000)
     syncBirbStatus()
   </script>
