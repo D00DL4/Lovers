@@ -92,4 +92,121 @@
     .track {
       overflow: hidden;
       text-overflow: ellipsis;
-      white-space:
+      white-space: nowrap;
+    }
+
+    .controls { display: flex; align-items: center; gap: 10px; }
+    #play-btn { padding: 4px 8px; flex-shrink: 0; }
+
+    #bar {
+      flex: 1;
+      height: 4px;
+      background: #21262d;
+      cursor: pointer;
+    }
+
+    #fill { height: 100%; width: 0; background: #a855f7; }
+
+    #since {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 11px;
+      color: #484f58;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="prompt"><span>~/</span>lovers $ ./uptime</div>
+
+    <div class="timer">
+      <div><div class="val" id="d">0</div><div class="lbl">dias</div></div>
+      <div><div class="val" id="h">00</div><div class="lbl">horas</div></div>
+      <div><div class="val" id="m">00</div><div class="lbl">min</div></div>
+      <div><div class="val" id="s">00</div><div class="lbl">seg</div></div>
+    </div>
+
+    <div id="note">clica no botão aí embaixo.</div>
+    <button id="note-btn">cat random_note.txt</button>
+
+    <hr>
+
+    <div class="player-head">
+      <div class="track"><span>♫</span> <span id="title"></span></div>
+      <div id="time">00:00 / 00:00</div>
+    </div>
+    <div class="controls">
+      <button id="play-btn">[play]</button>
+      <div id="bar"><div id="fill"></div></div>
+    </div>
+    <audio id="audio" preload="metadata" loop></audio>
+
+    <div id="since"></div>
+  </main>
+
+  <script>
+    // edita aqui
+    const start = new Date('2026-10-11T00:00:00')
+    const track = { name: 'nossa musica.mp3', src: './music.mp3' }
+    const notes = [
+      'mais um dia aguentando a gente.',
+      'obrigado por jogar roblox comigo mesmo quando o pc trava.',
+      'tudo fica menos chato com você por perto.',
+      'sempre vale a pena perder tempo contigo.',
+      'esse uptime aqui só sobe.'
+    ]
+
+    const $ = id => document.getElementById(id)
+    const pad = n => String(n).padStart(2, '0')
+    const fmt = t => `${pad(Math.floor(t / 60))}:${pad(Math.floor(t % 60))}`
+
+    function tick() {
+      const sec = Math.floor(Math.max(0, Date.now() - start) / 1000)
+      $('d').textContent = Math.floor(sec / 86400)
+      $('h').textContent = pad(Math.floor((sec % 86400) / 3600))
+      $('m').textContent = pad(Math.floor((sec % 3600) / 60))
+      $('s').textContent = pad(sec % 60)
+    }
+
+    $('since').textContent = 'since ' + start.toLocaleDateString('pt-BR')
+    tick()
+    setInterval(tick, 1000)
+
+    let prev = -1
+    $('note-btn').onclick = () => {
+      let i
+      do i = Math.floor(Math.random() * notes.length)
+      while (notes.length > 1 && i === prev)
+      prev = i
+      $('note').textContent = notes[i]
+    }
+
+    const audio = $('audio')
+    audio.src = track.src
+    $('title').textContent = track.name
+
+    $('play-btn').onclick = () => {
+      if (audio.paused) {
+        audio.play().catch(() => $('title').textContent = 'erro: .mp3 não encontrado')
+      } else {
+        audio.pause()
+      }
+    }
+
+    audio.onplay = () => $('play-btn').textContent = '[pause]'
+    audio.onpause = () => $('play-btn').textContent = '[play]'
+    audio.onloadedmetadata = () => $('time').textContent = `00:00 / ${fmt(audio.duration)}`
+    audio.ontimeupdate = () => {
+      if (!audio.duration) return
+      $('fill').style.width = (audio.currentTime / audio.duration) * 100 + '%'
+      $('time').textContent = `${fmt(audio.currentTime)} / ${fmt(audio.duration)}`
+    }
+
+    $('bar').onclick = e => {
+      if (!audio.duration) return
+      const r = e.currentTarget.getBoundingClientRect()
+      audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration
+    }
+  </script>
+</body>
+</html>
