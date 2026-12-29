@@ -173,6 +173,18 @@
       will-change: transform, opacity;
       animation: sparkle-fall var(--dur, 10s) linear var(--delay, 0s) infinite;
     }
+    body.tab-hidden .sparkle-item,
+    body.tab-hidden .marquee-bar span,
+    body.tab-hidden .hero-img,
+    body.tab-hidden .avatar-lace,
+    body.tab-hidden .days-card,
+    body.tab-hidden .stamp,
+    body.tab-hidden .birb-stage,
+    body.tab-hidden .birb-shadow,
+    body.tab-hidden .birb-hint {
+      animation-play-state: paused !important;
+    }
+
     @keyframes sparkle-fall {
       0% { transform: translate3d(0, -24px, 0); opacity: 0; }
       14% { opacity: 0.52; }
@@ -189,7 +201,7 @@
       border: 2.5px solid var(--shell-border); border-radius: 14px;
       box-shadow: var(--shadow-soft), inset 0 0 0 3px var(--shell-inset);
       padding: 12px;
-      will-change: transform, opacity;
+      contain: layout style;
       animation: shell-enter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     @keyframes shell-enter { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
@@ -235,6 +247,13 @@
     @keyframes marquee { 0% { transform: translate3d(0, 0, 0); } 100% { transform: translate3d(-100%, 0, 0); } }
 
     .three-col { display: grid; grid-template-columns: 162px 1fr 188px; gap: 12px; align-items: start; }
+    @media (min-width: 821px) {
+      .three-col > * { animation: col-stagger 0.42s cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .three-col > :nth-child(2) { animation-delay: 0.07s; }
+      .three-col > :nth-child(3) { animation-delay: 0.14s; }
+    }
+    @keyframes col-stagger { from { opacity: 0; transform: translate3d(0, 10px, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+
     .box { border-radius: 10px; overflow: hidden; margin-bottom: 12px; box-shadow: 0 4px 0 rgba(10, 5, 24, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.14); }
     .box:last-child { margin-bottom: 0; }
     .box-head { padding: 6px 8px; text-align: center; font-family: var(--font-display); font-weight: 400; font-size: 11.5px; letter-spacing: 0.4px; border-bottom: 1.5px dashed rgba(255, 255, 255, 0.28); }
@@ -309,7 +328,8 @@
     .slot { background: var(--slot-bg); border: 1px solid var(--slot-border); border-radius: 6px; padding: 4px 0; font-family: var(--font-pixel); font-weight: 400; font-size: 13px; text-align: center; color: var(--slot-ink); opacity: 0.72; user-select: none; transition: transform 0.12s ease; }
     .slot.open { background: var(--slot-open-bg); border-color: var(--slot-open-border); color: var(--slot-open-ink); opacity: 1; cursor: pointer; }
     .slot.open:hover { background: linear-gradient(180deg, #fbcfe8 0%, #d96ba0 100%); border-color: #fff1f2; transform: translate3d(0, -2px, 0); }
-    .slot.active { background: var(--slot-active-bg); border-color: var(--slot-active-border); color: var(--slot-active-ink); }
+    .slot.active { background: var(--slot-active-bg); border-color: var(--slot-active-border); color: var(--slot-active-ink); animation: slot-ping 0.32s ease-out; }
+    @keyframes slot-ping { 0% { transform: scale3d(0.86, 0.86, 1); } 65% { transform: scale3d(1.12, 1.12, 1); } 100% { transform: scale3d(1, 1, 1); } }
 
     .polka-box { background-color: var(--polka-bg); background-image: radial-gradient(var(--polka-dot) 1.5px, transparent 1.5px); background-size: 12px 12px; border: 1.5px solid var(--polka-border); border-radius: 12px; padding: 10px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 4px 0 rgba(10, 5, 24, 0.44); }
     .mini-panel { border-radius: 9px; padding: 9px; }
@@ -362,6 +382,11 @@
 
     .music-dock { position: fixed; left: 50%; bottom: 12px; transform: translate3d(-50%, 0, 0); z-index: 20; width: min(92vw, 470px); background: var(--dock-bg); border: 2px solid var(--dock-border); border-radius: 999px; padding: 6px 12px; display: flex; align-items: center; gap: 9px; box-shadow: inset 0 0 0 2px rgba(253, 230, 138, 0.14), 0 4px 0 rgba(8, 4, 22, 0.72); }
     .music-dock.playing { border-color: #fde047; }
+    .music-dock.playing::after {
+      content: ""; position: absolute; inset: -4px; border-radius: 999px; border: 1.5px solid rgba(253, 224, 71, 0.45);
+      pointer-events: none; animation: dock-pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes dock-pulse { 0%, 100% { opacity: 0.2; transform: scale3d(1, 1, 1); } 50% { opacity: 0.85; transform: scale3d(1.015, 1.08, 1); } }
 
     .dock-btn { font-family: var(--font-pixel); font-weight: 400; font-size: 14px; letter-spacing: 0.3px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid #fef9c3; background: linear-gradient(180deg, #facc15 0%, #ca8a04 100%); color: #2a1804; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 0 #5e410d; }
     .dock-btn:hover { filter: brightness(1.08); }
@@ -376,27 +401,16 @@
     .birb-widget > * { pointer-events: auto; }
 
     @media (min-width: 821px) {
-      .birb-widget.walking {
-        animation: piu-walk-bottom 72s ease-in-out infinite;
-      }
-      .birb-widget.walking:hover,
-      .birb-widget.chat-open {
-        animation-play-state: paused;
-      }
       .birb-widget.walking .birb-stage {
         animation: birb-stride 0.9s ease-in-out infinite;
       }
       .birb-widget.walking.facing-left .birb-sprite-img {
         transform: scaleX(-1);
       }
-    }
-
-    @keyframes piu-walk-bottom {
-      0% { transform: translate3d(0, 0, 0); }
-      40% { transform: translate3d(calc(100vw - 245px), 0, 0); }
-      50% { transform: translate3d(calc(100vw - 245px), 0, 0); }
-      90% { transform: translate3d(0, 0, 0); }
-      100% { transform: translate3d(0, 0, 0); }
+      .birb-widget.walking:hover .birb-stage,
+      .birb-widget.chat-open .birb-stage {
+        animation-play-state: paused;
+      }
     }
 
     @keyframes birb-stride {
@@ -500,7 +514,7 @@
       .music-dock { width: calc(100vw - 16px); bottom: 8px; border-radius: 16px; padding: 7px 10px; gap: 7px; }
       .dock-track { max-width: 84px; font-size: 13.5px; }
 
-      .birb-widget { left: auto; right: 10px; bottom: 58px; align-items: flex-end; animation: none !important; }
+      .birb-widget { left: auto; right: 10px; bottom: 58px; align-items: flex-end; animation: none !important; transform: none !important; }
       .birb-chat { width: min(94vw, 340px); margin-bottom: 4px; transform-origin: bottom right; }
       .birb-hint { font-size: 12.5px; padding: 3px 9px; margin-bottom: -8px; }
       .birb-btn { width: 92px; height: 92px; }
@@ -718,33 +732,30 @@
       'stone free no plano.', 'a gnt se soltou e ficou bom.'
     ]
     const picks = [
-      'acai + papo torto >///<',
-      'torta d limao & batata na airfryer',
-      'ep d stone ocean + cobertor <(=w=)>',
-      'call rapida so p ver o rosto',
-      'planejar role no celta',
-      'passar na zion sem comprar nada',
-      'palha italiana + filme ruim',
-      'fazer beijinho e errar o ponto',
-      'tocar your reality no piano',
-      'maratona d tokyo revengers',
-      'olhar o ceu qnd chover roxo',
-      '2o travesseiro na parede + soneca',
-      'mandar 3 audio seguidos p irritar',
-      'chocotone fora d epoca'
+      'acai + papo torto >///<', 'torta d limao & batata na airfryer', 'ep d stone ocean + cobertor <(=w=)>',
+      'call rapida so p ver o rosto', 'planejar role no celta', 'passar na zion sem comprar nada',
+      'palha italiana + filme ruim', 'fazer beijinho e errar o ponto', 'tocar your reality no piano',
+      'maratona d tokyo revengers', 'olhar o ceu qnd chover roxo', '2o travesseiro na parede + soneca',
+      'mandar 3 audio seguidos p irritar', 'chocotone fora d epoca'
     ]
 
     const $ = id => document.getElementById(id)
     const pad = n => String(n).padStart(2, '0')
     const fmt = t => `${pad(Math.floor(t / 60))}:${pad(Math.floor(t % 60))}`
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    document.addEventListener('visibilitychange', () => {
+      document.body.classList.toggle('tab-hidden', document.hidden)
+    })
 
     ;(() => {
       const box = $('ambient-sparkles')
-      if (!box) return
+      if (!box || reducedMotion) return
       const isMobile = window.matchMedia('(max-width: 820px)').matches
-      const count = isMobile ? 6 : 12
+      const count = isMobile ? 5 : 10
       const glyphs = ['♡', '✿', '✦', '♪']
       const palette = ['#fde68a', '#f9a8d4', '#bae6fd', '#bbf7d0']
+      const frag = document.createDocumentFragment()
       for (let i = 0; i < count; i++) {
         const el = document.createElement('span')
         el.className = 'sparkle-item'
@@ -754,26 +765,53 @@
         el.style.setProperty('--dur', `${10 + (i % 4) * 2}s`)
         el.style.setProperty('--delay', `${-(i * 1.4)}s`)
         el.style.setProperty('--drift', `${(i % 2 === 0 ? 1 : -1) * 14}px`)
-        box.appendChild(el)
+        frag.appendChild(el)
       }
+      box.appendChild(frag)
     })()
 
     let audioCtx = null
-    function playSoftChirp(kind = 'piu') {
+    function playTone(freqStart, freqEnd, duration, delay = 0, type = 'triangle', peak = 0.022) {
       try {
         const Ctx = window.AudioContext || window.webkitAudioContext
         if (!Ctx) return
         if (!audioCtx) audioCtx = new Ctx()
         if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {})
-        const now = audioCtx.currentTime
+        const now = audioCtx.currentTime + delay
         const osc = audioCtx.createOscillator()
         const gain = audioCtx.createGain()
-        osc.type = 'triangle'
-        if (kind === 'happy') { osc.frequency.setValueAtTime(1040, now); osc.frequency.exponentialRampToValueAtTime(1620, now + 0.08); osc.frequency.exponentialRampToValueAtTime(1320, now + 0.16) }
-        else { osc.frequency.setValueAtTime(920, now); osc.frequency.exponentialRampToValueAtTime(1380, now + 0.09) }
-        gain.gain.setValueAtTime(0.0001, now); gain.gain.exponentialRampToValueAtTime(0.022, now + 0.02); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.17)
-        osc.connect(gain); gain.connect(audioCtx.destination); osc.start(now); osc.stop(now + 0.18)
+        osc.type = type
+        osc.frequency.setValueAtTime(freqStart, now)
+        osc.frequency.exponentialRampToValueAtTime(freqEnd, now + duration)
+        gain.gain.setValueAtTime(0.0001, now)
+        gain.gain.exponentialRampToValueAtTime(peak, now + Math.min(0.025, duration * 0.25))
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration)
+        osc.connect(gain)
+        gain.connect(audioCtx.destination)
+        osc.start(now)
+        osc.stop(now + duration + 0.02)
       } catch {}
+    }
+
+    function playSoftChirp(kind = 'piu') {
+      if (document.hidden) return
+      if (kind === 'pet') {
+        playTone(1120, 1680, 0.09, 0, 'triangle', 0.024)
+        playTone(1360, 1940, 0.11, 0.11, 'sine', 0.022)
+        playTone(1580, 1240, 0.08, 0.24, 'triangle', 0.016)
+      } else if (kind === 'happy') {
+        playTone(1040, 1620, 0.09, 0, 'triangle', 0.022)
+        playTone(1320, 1760, 0.10, 0.10, 'triangle', 0.018)
+      } else if (kind === 'think') {
+        playTone(880, 1060, 0.08, 0, 'sine', 0.016)
+        playTone(1060, 990, 0.10, 0.10, 'sine', 0.014)
+      } else if (kind === 'talk') {
+        const jitter = (Math.random() - 0.5) * 140
+        playTone(980 + jitter, 1420 + jitter, 0.08, 0, 'triangle', 0.019)
+        playTone(1210 + jitter, 1520 + jitter, 0.07, 0.09, 'sine', 0.014)
+      } else {
+        playTone(920, 1380, 0.09, 0, 'triangle', 0.02)
+      }
     }
 
     function attachFallback(img, base, customExts) {
@@ -830,7 +868,9 @@
       listEl.querySelectorAll('.slot').forEach((el, idx) => { el.classList.toggle('open', unlocked.has(idx)); el.classList.toggle('active', idx === i) })
       const label = `${unlocked.size}/${notes.length}`; counterEl.textContent = label; counterSubEl.textContent = label
     }
-    notes.forEach((_, i) => { const el = document.createElement('div'); el.className = 'slot'; el.textContent = pad(i + 1); el.onclick = () => { if (unlocked.has(i)) { showNote(i); playSoftChirp('piu') } }; listEl.appendChild(el) })
+    const slotFrag = document.createDocumentFragment()
+    notes.forEach((_, i) => { const el = document.createElement('div'); el.className = 'slot'; el.textContent = pad(i + 1); el.onclick = () => { if (unlocked.has(i)) { showNote(i); playSoftChirp('piu') } }; slotFrag.appendChild(el) })
+    listEl.appendChild(slotFrag)
     counterEl.textContent = `0/${notes.length}`; counterSubEl.textContent = `0/${notes.length}`
 
     function refillPool() { pool = notes.map((_, i) => i); for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]] } if (pool.length > 1 && pool[pool.length - 1] === current) [pool[0], pool[pool.length - 1]] = [pool[pool.length - 1], pool[0]] }
@@ -859,38 +899,66 @@
     let birbHistory = [], birbStateTimer = null, birbBusy = false
     const birbMem = { turns: 0, mentions: new Set(), lastTopic: '' }
 
-    let lastWalkX = null
-    let walkDir = 1
-    const walkLoop = () => {
+    let walkStart = performance.now()
+    let walkPausedAt = null
+    const walkDurationMs = 72000
+
+    function getWalkX(progress) {
+      const maxX = Math.max(0, window.innerWidth - 245)
+      if (progress <= 0.40) {
+        const t = progress / 0.40
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
+        return maxX * ease
+      }
+      if (progress <= 0.50) return maxX
+      if (progress <= 0.90) {
+        const t = (progress - 0.50) / 0.40
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2
+        return maxX * (1 - ease)
+      }
+      return 0
+    }
+
+    function getWalkFacingLeft(progress) {
+      return progress > 0.44 && progress <= 0.94
+    }
+
+    const isWalkPaused = () => document.hidden || reducedMotion || !birbChat.hidden || birbWidget.matches(':hover') || birbBusy
+
+    const walkLoop = now => {
       if (window.innerWidth <= 820) {
+        birbWidget.style.transform = ''
         birbWidget.classList.remove('facing-left')
-        lastWalkX = null
+        walkPausedAt = null
         requestAnimationFrame(walkLoop)
         return
       }
-      const x = birbWidget.getBoundingClientRect().left
-      if (lastWalkX !== null) {
-        const dx = x - lastWalkX
-        if (dx < -0.15) walkDir = -1
-        else if (dx > 0.15) walkDir = 1
-        birbWidget.classList.toggle('facing-left', walkDir === -1)
+      const paused = isWalkPaused()
+      if (paused) {
+        if (walkPausedAt === null) walkPausedAt = now
+        requestAnimationFrame(walkLoop)
+        return
       }
-      lastWalkX = x
+      if (walkPausedAt !== null) {
+        walkStart += now - walkPausedAt
+        walkPausedAt = null
+      }
+      const progress = (((now - walkStart) % walkDurationMs) + walkDurationMs) % walkDurationMs / walkDurationMs
+      const x = getWalkX(progress)
+      birbWidget.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`
+      birbWidget.classList.toggle('facing-left', getWalkFacingLeft(progress))
       requestAnimationFrame(walkLoop)
     }
     requestAnimationFrame(walkLoop)
 
-    const syncChatState = () => {
-      birbWidget.classList.toggle('chat-open', !birbChat.hidden)
-    }
-
+    const syncChatState = () => { birbWidget.classList.toggle('chat-open', !birbChat.hidden) }
     const readStore = k => { try { return localStorage.getItem(k) || '' } catch { return '' } }
     const writeStore = (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k) } catch {} }
     const getApiKey = () => readStore(BIRB_CONFIG.storageKey).trim()
     const getModel = () => readStore(BIRB_CONFIG.storageModel).trim() || BIRB_CONFIG.defaultModel
     const syncBirbStatus = () => { const on = Boolean(BIRB_CONFIG.proxyUrl.trim() || getApiKey()); birbDot.classList.toggle('offline', !on); birbDot.title = on ? `online (${getModel()})` : 'modo bobo offline' }
     const setBirbState = (state, ms) => { clearTimeout(birbStateTimer); birbBtn.classList.remove('state-think', 'state-talk', 'state-happy'); if (state) birbBtn.classList.add(`state-${state}`); if (ms) birbStateTimer = setTimeout(() => birbBtn.classList.remove('state-think', 'state-talk', 'state-happy'), ms) }
-    const spawnFx = (symbols, colors) => { const maxX = birbBtn.clientWidth ? Math.max(24, birbBtn.clientWidth - 36) : 64; symbols.forEach((sym, idx) => setTimeout(() => { const el = document.createElement('span'); el.className = 'birb-fx'; el.textContent = sym; el.style.left = `${14 + Math.random() * maxX}px`; el.style.bottom = `${6 + Math.random() * 18}px`; el.style.color = colors[idx % colors.length]; birbFxLayer.appendChild(el); setTimeout(() => el.remove(), 1120) }, idx * 130)) }
+    const spawnFx = (symbols, colors) => { if (document.hidden || reducedMotion) return; const maxX = birbBtn.clientWidth ? Math.max(24, birbBtn.clientWidth - 36) : 64; symbols.forEach((sym, idx) => setTimeout(() => { const el = document.createElement('span'); el.className = 'birb-fx'; el.textContent = sym; el.style.left = `${14 + Math.random() * maxX}px`; el.style.bottom = `${6 + Math.random() * 18}px`; el.style.color = colors[idx % colors.length]; birbFxLayer.appendChild(el); setTimeout(() => el.remove(), 1120) }, idx * 130)) }
     const addBirbMsg = (role, text) => { const el = document.createElement('div'); el.className = `birb-msg ${role}`; el.textContent = text; birbMsgs.appendChild(el); birbMsgs.scrollTop = birbMsgs.scrollHeight; return el }
     const pickLine = (arr, topic) => { birbMem.lastTopic = topic; return arr[Math.floor(Math.random() * arr.length)] }
 
@@ -940,13 +1008,13 @@
       openBirbChat()
     }
     birbHint.onclick = openBirbChat; $('birb-close-btn').onclick = () => { birbChat.hidden = true; birbCfg.hidden = true; syncChatState() }
-    $('birb-pet-btn').onclick = () => { setBirbState('happy', 950); spawnFx(['♥', '♥', '♪'], ['#f9a8d4', '#fde68a', '#bbf7d0']); playSoftChirp('happy'); addBirbMsg('bot', ['piu piu!! faz dnv >///<', 'eita cocega na cabeca <(=w=)>', 'modo bolinha on!!'][Math.floor(Math.random() * 3)]) }
+    $('birb-pet-btn').onclick = () => { setBirbState('happy', 950); spawnFx(['♥', '♥', '♪'], ['#f9a8d4', '#fde68a', '#bbf7d0']); playSoftChirp('pet'); addBirbMsg('bot', ['piu piu!! faz dnv >///<', 'eita cocega na cabeca <(=w=)>', 'modo bolinha on!!'][Math.floor(Math.random() * 3)]) }
     $('birb-cfg-btn').onclick = () => { birbCfg.hidden = !birbCfg.hidden; if (!birbCfg.hidden) { birbKeyInput.value = getApiKey(); birbModelInput.value = getModel() } }
-    $('birb-save-cfg').onclick = () => { writeStore(BIRB_CONFIG.storageKey, birbKeyInput.value.trim()); writeStore(BIRB_CONFIG.storageModel, birbModelInput.value.trim() || BIRB_CONFIG.defaultModel); syncBirbStatus(); birbCfg.hidden = true; setBirbState('happy', 920); spawnFx(['★', 'piu!'], ['#fde68a', '#bae6fd']); addBirbMsg('bot', getApiKey() ? 'salvei a key local! o.o' : 'sem key,, sigo offline msm!') }
+    $('birb-save-cfg').onclick = () => { writeStore(BIRB_CONFIG.storageKey, birbKeyInput.value.trim()); writeStore(BIRB_CONFIG.storageModel, birbModelInput.value.trim() || BIRB_CONFIG.defaultModel); syncBirbStatus(); birbCfg.hidden = true; setBirbState('happy', 920); spawnFx(['★', 'piu!'], ['#fde68a', '#bae6fd']); playSoftChirp('happy'); addBirbMsg('bot', getApiKey() ? 'salvei a key local! o.o' : 'sem key,, sigo offline msm!') }
     $('birb-clear-cfg').onclick = () => { writeStore(BIRB_CONFIG.storageKey, ''); birbKeyInput.value = ''; birbHistory = []; syncBirbStatus(); addBirbMsg('bot', 'limpei,, voltei p offline <(=w=)>') }
-    birbForm.onsubmit = async e => { e.preventDefault(); const text = birbInput.value.trim(); if (!text || birbBusy) return; birbInput.value = ''; birbBusy = true; birbSend.disabled = true; addBirbMsg('user', text); const thinkingEl = addBirbMsg('bot', 'piu... ?'); setBirbState('think'); spawnFx(['?'], ['#bae6fd']); try { const reply = await askBirb(text); thinkingEl.textContent = reply; setBirbState('talk', 1500); spawnFx(['♪', 'piu'], ['#fde68a', '#f9a8d4']); playSoftChirp('piu') } finally { birbMsgs.scrollTop = birbMsgs.scrollHeight; birbBusy = false; birbSend.disabled = false; birbInput.focus() } }
+    birbForm.onsubmit = async e => { e.preventDefault(); const text = birbInput.value.trim(); if (!text || birbBusy) return; birbInput.value = ''; birbBusy = true; birbSend.disabled = true; addBirbMsg('user', text); const thinkingEl = addBirbMsg('bot', 'piu... ?'); setBirbState('think'); playSoftChirp('think'); spawnFx(['?'], ['#bae6fd']); try { const reply = await askBirb(text); thinkingEl.textContent = reply; setBirbState('talk', 1500); spawnFx(['♪', 'piu'], ['#fde68a', '#f9a8d4']); playSoftChirp('talk') } finally { birbMsgs.scrollTop = birbMsgs.scrollHeight; birbBusy = false; birbSend.disabled = false; birbInput.focus() } }
     window.addEventListener('keydown', e => { if (e.key === 'Escape' && !birbChat.hidden) { birbChat.hidden = true; birbCfg.hidden = true; syncChatState() } })
-    setInterval(() => { if (birbChat.hidden && !birbBusy) spawnFx([Math.random() < 0.5 ? '♪' : '✿'], ['#fde68a', '#bbf7d0']) }, 16000)
+    setInterval(() => { if (!document.hidden && birbChat.hidden && !birbBusy) spawnFx([Math.random() < 0.5 ? '♪' : '✿'], ['#fde68a', '#bbf7d0']) }, 16000)
     syncBirbStatus()
   </script>
 </body>
