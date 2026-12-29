@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>agapornis.bbs // lovers &gt;///&lt;</title>
-  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>nosso cantinho &gt;///&lt;</title>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -14,40 +14,41 @@
     }
 
     :root {
-      --bg-tile: #24103a;
-      --frame-outer: #c084fc;
-      --frame-inner: #581c87;
-      --paper: rgba(253, 244, 255, 0.90);
+      --bg-fallback: #1e1238;
+      --frame-outer: #d8b4fe;
+      --frame-inner: #4c1d95;
+      --paper: rgba(253, 247, 255, 0.92);
       --panel: rgba(243, 232, 255, 0.94);
       --note-bg: rgba(254, 249, 195, 0.96);
-      --ink: #1e0b36;
-      --ink-muted: #5b21b6;
-      --hot: #d946ef;
-      --neon-purple: #a855f7;
-      --shadow-hard: #090312;
-      --bg-tint: rgba(36, 16, 58, 0.28);
+      --ink: #241042;
+      --ink-muted: #6b21a8;
+      --accent: #c026d3;
+      --accent-soft: #a855f7;
+      --shadow-hard: rgba(14, 6, 30, 0.85);
+      --bg-tint: rgba(18, 9, 38, 0.14);
     }
 
-    body.crt-night {
-      --bg-tile: #090312;
+    body.night {
+      --bg-fallback: #0d071c;
       --frame-outer: #a855f7;
-      --frame-inner: #f0abfc;
-      --paper: rgba(22, 9, 38, 0.90);
-      --panel: rgba(31, 13, 54, 0.94);
-      --note-bg: rgba(41, 18, 71, 0.96);
-      --ink: #f5d0fe;
+      --frame-inner: #e9d5ff;
+      --paper: rgba(24, 13, 46, 0.90);
+      --panel: rgba(34, 19, 64, 0.94);
+      --note-bg: rgba(45, 24, 82, 0.96);
+      --ink: #f5e6ff;
       --ink-muted: #d8b4fe;
-      --hot: #e879f9;
-      --shadow-hard: #000000;
-      --bg-tint: rgba(9, 3, 18, 0.65);
+      --accent: #e879f9;
+      --accent-soft: #c084fc;
+      --shadow-hard: rgba(5, 2, 12, 0.95);
+      --bg-tint: rgba(10, 4, 24, 0.45);
     }
 
     body {
       background: transparent;
       color: var(--ink);
       font-family: 'VT323', monospace;
-      font-size: 20px;
-      padding: 18px 12px 44px;
+      font-size: 21px;
+      padding: 20px 12px 48px;
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
@@ -57,7 +58,7 @@
       position: fixed;
       inset: 0;
       z-index: 0;
-      background-color: var(--bg-tile);
+      background-color: var(--bg-fallback);
       background-image: url('./bg-agapornis.jpeg');
       background-size: cover;
       background-position: right center;
@@ -75,7 +76,7 @@
     .bbs-wrap {
       position: relative;
       z-index: 2;
-      max-width: 860px;
+      max-width: 780px;
       margin: 0 auto;
       background: var(--paper);
       border: 4px solid var(--frame-outer);
@@ -86,31 +87,31 @@
     .bbs-header {
       background: repeating-linear-gradient(
         90deg,
-        #4c1d95 0px,
-        #4c1d95 16px,
-        #6b21a8 16px,
-        #6b21a8 32px,
-        #7e22ce 32px,
-        #7e22ce 48px,
-        #a21caf 48px,
-        #a21caf 64px
+        #2b1654 0px,
+        #2b1654 18px,
+        #3b1d70 18px,
+        #3b1d70 36px,
+        #4c238a 36px,
+        #4c238a 54px,
+        #632b9e 54px,
+        #632b9e 72px
       );
       border-bottom: 4px solid var(--frame-inner);
       padding: 14px;
       display: grid;
-      grid-template-columns: 128px 1fr auto;
+      grid-template-columns: 120px 1fr auto;
       gap: 14px;
       align-items: center;
       color: #fff;
     }
 
     .portrait-frame {
-      width: 128px;
-      height: 128px;
-      background: #140724;
+      width: 120px;
+      height: 120px;
+      background: #1a0d33;
       border: 4px solid #f5d0fe;
       outline: 3px solid #2e1065;
-      box-shadow: 4px 4px 0 #090312;
+      box-shadow: 4px 4px 0 #0d051a;
       position: relative;
       overflow: hidden;
     }
@@ -120,49 +121,51 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(20, 7, 36, 0.92);
-      color: #fde047;
+      background: rgba(20, 9, 40, 0.9);
+      color: #fef08a;
       font-family: 'Silkscreen', monospace;
       font-size: 9px;
       text-align: center;
       padding: 2px 0;
-      border-top: 2px solid #a855f7;
+      border-top: 2px solid #c084fc;
     }
 
     .title-block h1 {
       font-family: 'Silkscreen', monospace;
-      font-size: 25px;
-      line-height: 1.15;
+      font-size: 24px;
+      line-height: 1.2;
       color: #fef08a;
-      text-shadow: 3px 3px 0 #2e1065, -1px -1px 0 #d946ef;
+      text-shadow: 3px 3px 0 #241042, -1px -1px 0 #c084fc;
     }
 
     .title-block .sub {
       margin-top: 6px;
       font-size: 21px;
       color: #f5d0fe;
-      background: rgba(15, 5, 28, 0.72);
+      background: rgba(18, 8, 36, 0.72);
       display: inline-block;
-      padding: 2px 8px;
-      border: 2px solid #d946ef;
+      padding: 2px 9px;
+      border: 2px solid #d8b4fe;
     }
 
-    .sys-box {
-      background: #120621;
-      border: 3px solid #e879f9;
+    .date-box {
+      background: rgba(18, 8, 36, 0.88);
+      border: 3px solid #d8b4fe;
       padding: 8px 10px;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
-      line-height: 1.65;
+      line-height: 1.7;
       color: #f3e8ff;
       text-align: right;
     }
 
-    .sys-box .live-dot { color: #4ade80; }
+    .date-box .heart {
+      color: #fde047;
+    }
 
     .marquee-strip {
-      background: #120621;
-      color: #fde047;
+      background: #170a2e;
+      color: #fef08a;
       border-bottom: 4px solid var(--frame-inner);
       font-family: 'Silkscreen', monospace;
       font-size: 11px;
@@ -174,7 +177,7 @@
     .marquee-strip div {
       display: inline-block;
       padding-left: 100%;
-      animation: scroll-px 24s linear infinite;
+      animation: scroll-px 26s linear infinite;
     }
 
     @keyframes scroll-px {
@@ -193,7 +196,11 @@
       justify-content: space-between;
     }
 
-    .tab-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tab-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
 
     .tab-pill {
       text-decoration: none;
@@ -206,11 +213,14 @@
       padding: 5px 8px;
     }
 
-    .tab-pill:hover { background: var(--hot); color: #fff; }
+    .tab-pill:hover {
+      background: var(--accent);
+      color: #fff;
+    }
 
     .layout {
       display: grid;
-      grid-template-columns: 230px 1fr;
+      grid-template-columns: 215px 1fr;
     }
 
     .sidebar {
@@ -222,12 +232,12 @@
     .px-card {
       background: var(--paper);
       border: 3px solid var(--frame-inner);
-      box-shadow: 4px 4px 0 rgba(147, 51, 234, 0.35);
+      box-shadow: 4px 4px 0 rgba(107, 33, 168, 0.28);
       margin-bottom: 14px;
     }
 
     .px-card-head {
-      background: linear-gradient(90deg, #581c87, #9333ea, #c026d3);
+      background: linear-gradient(90deg, #3b1d70, #6d28d9, #a21caf);
       color: #fff;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
@@ -235,7 +245,10 @@
       border-bottom: 3px solid var(--frame-inner);
     }
 
-    .px-card-body { padding: 10px; font-size: 19px; }
+    .px-card-body {
+      padding: 10px;
+      font-size: 19px;
+    }
 
     .member-row {
       display: flex;
@@ -255,7 +268,7 @@
 
     .sticker {
       background: var(--panel);
-      border: 2px dashed var(--neon-purple);
+      border: 2px dashed var(--accent-soft);
       font-family: 'Silkscreen', monospace;
       font-size: 9px;
       text-align: center;
@@ -273,7 +286,7 @@
     .section-box {
       background: var(--paper);
       border: 4px solid var(--frame-inner);
-      box-shadow: 5px 5px 0 rgba(168, 85, 247, 0.45);
+      box-shadow: 5px 5px 0 rgba(107, 33, 168, 0.35);
     }
 
     .section-top {
@@ -296,10 +309,10 @@
     .chip {
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
-      background: #2e1065;
-      color: #fde047;
+      background: #2b1654;
+      color: #fef08a;
       padding: 3px 7px;
-      border: 2px solid #e879f9;
+      border: 2px solid #d8b4fe;
     }
 
     .section-body { padding: 14px; }
@@ -311,18 +324,18 @@
     }
 
     .time-cell {
-      background: #1a092e;
-      border: 3px solid var(--neon-purple);
-      box-shadow: 4px 4px 0 #581c87;
+      background: #1c0e38;
+      border: 3px solid var(--accent-soft);
+      box-shadow: 4px 4px 0 #4c1d95;
       padding: 10px 6px;
       text-align: center;
     }
 
     .time-num {
       font-family: 'Silkscreen', monospace;
-      font-size: 26px;
-      color: #fde047;
-      text-shadow: 2px 2px 0 #9333ea;
+      font-size: 25px;
+      color: #fef08a;
+      text-shadow: 2px 2px 0 #7e22ce;
     }
 
     .time-lbl {
@@ -338,7 +351,7 @@
         0deg,
         transparent,
         transparent 27px,
-        rgba(147, 51, 234, 0.16) 28px
+        rgba(126, 34, 206, 0.14) 28px
       );
       border: 3px solid var(--frame-inner);
       padding: 14px 16px;
@@ -354,11 +367,11 @@
     }
 
     .note-stage::before {
-      content: "<(=w=)> bilhetinho";
+      content: "<(=w=)> pra voce";
       position: absolute;
       top: -11px;
       left: 10px;
-      background: var(--hot);
+      background: var(--accent);
       color: #fff;
       font-family: 'Silkscreen', monospace;
       font-size: 9px;
@@ -379,7 +392,7 @@
       font-family: 'Silkscreen', monospace;
       font-size: 11px;
       padding: 10px 14px;
-      background: linear-gradient(180deg, #f0abfc 0%, #c026d3 100%);
+      background: linear-gradient(180deg, #e879f9 0%, #9333ea 100%);
       color: #fff;
       border: 3px solid #2e1065;
       box-shadow: 0 5px 0 #2e1065;
@@ -389,7 +402,7 @@
 
     .px-btn:hover {
       background: linear-gradient(180deg, #fef08a 0%, #eab308 100%);
-      color: #1e0b36;
+      color: #241042;
       text-shadow: none;
     }
 
@@ -413,14 +426,14 @@
 
     #note-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
       gap: 6px;
     }
 
     .slot {
       background: var(--panel);
-      border: 2px solid var(--neon-purple);
-      box-shadow: 2px 2px 0 #581c87;
+      border: 2px solid var(--accent-soft);
+      box-shadow: 2px 2px 0 #4c1d95;
       padding: 6px 0;
       font-family: 'Silkscreen', monospace;
       font-size: 11px;
@@ -432,13 +445,13 @@
     .slot.open {
       background: #fef08a;
       border-color: #2e1065;
-      color: #1e0b36;
+      color: #241042;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .slot.open:hover { background: var(--hot); color: #fff; }
-    .slot.active { background: #2e1065; border-color: #fde047; color: #fde047; }
+    .slot.open:hover { background: var(--accent); color: #fff; }
+    .slot.active { background: #2b1654; border-color: #fef08a; color: #fef08a; }
 
     .roulette-box {
       display: flex;
@@ -458,7 +471,7 @@
 
     .lore-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
       gap: 10px;
     }
 
@@ -467,13 +480,14 @@
       border: 2px solid var(--frame-inner);
       padding: 10px;
       font-size: 19px;
+      line-height: 1.25;
     }
 
     .lore-post b {
       display: block;
       font-family: 'Silkscreen', monospace;
       font-size: 10px;
-      color: var(--hot);
+      color: var(--accent);
       margin-bottom: 4px;
     }
 
@@ -487,12 +501,16 @@
       font-size: 22px;
     }
 
-    .jukebox-controls { display: flex; align-items: center; gap: 12px; }
+    .jukebox-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
 
     #bar {
       flex: 1;
       height: 20px;
-      background: #1a092e;
+      background: #1c0e38;
       border: 3px solid var(--frame-inner);
       cursor: pointer;
     }
@@ -510,7 +528,7 @@
     }
 
     .bbs-footer {
-      background: #120621;
+      background: #170a2e;
       color: #e9d5ff;
       border-top: 4px solid var(--frame-outer);
       padding: 10px 14px;
@@ -523,10 +541,9 @@
     }
 
     @media (max-width: 720px) {
-      .bg-layer { background-position: right center; }
       .bbs-header { grid-template-columns: 1fr; text-align: center; }
       .portrait-frame { margin: 0 auto; }
-      .sys-box { text-align: center; }
+      .date-box { text-align: center; }
       .layout { grid-template-columns: 1fr; }
       .sidebar { border-right: 0; border-bottom: 4px solid var(--frame-inner); }
       .timer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -540,7 +557,7 @@
   <div class="bbs-wrap">
     <header class="bbs-header">
       <div class="portrait-frame" aria-label="retrato pixelado de agapornis">
-        <svg viewBox="0 0 32 32" width="128" height="128" shape-rendering="crispEdges">
+        <svg viewBox="0 0 32 32" width="120" height="120" shape-rendering="crispEdges">
           <defs>
             <linearGradient id="agapoGrad" x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stop-color="#fde047"/>
@@ -548,8 +565,8 @@
               <stop offset="100%" stop-color="#16a34a"/>
             </linearGradient>
           </defs>
-          <rect x="0" y="0" width="32" height="32" fill="#2e1065"/>
-          <rect x="2" y="2" width="28" height="28" fill="#4c1d95"/>
+          <rect x="0" y="0" width="32" height="32" fill="#2b1654"/>
+          <rect x="2" y="2" width="28" height="28" fill="#4c238a"/>
           <rect x="5" y="5" width="22" height="22" fill="#f3e8ff"/>
           <rect x="9" y="6" width="12" height="3" fill="#1e0b36"/>
           <rect x="7" y="9" width="16" height="4" fill="#1e0b36"/>
@@ -560,7 +577,7 @@
           <rect x="7" y="14" width="16" height="7" fill="url(#agapoGrad)"/>
           <rect x="9" y="21" width="13" height="5" fill="#16a34a"/>
           <rect x="7" y="16" width="4" height="6" fill="#4ade80"/>
-          <rect x="10" y="15" width="4" height="3" fill="#fb7185"/>
+          <rect x="10" y="15" width="4" height="3" fill="#fde68a"/>
           <rect x="15" y="9" width="7" height="7" fill="#1e0b36"/>
           <rect x="16" y="10" width="5" height="5" fill="#ffffff"/>
           <rect x="17" y="11" width="3" height="4" fill="#581c87"/>
@@ -570,57 +587,57 @@
           <rect x="23" y="13" width="4" height="3" fill="#fb923c"/>
           <rect x="24" y="16" width="2" height="1" fill="#ea580c"/>
         </svg>
-        <div class="portrait-tag">&gt;///&lt; BIRB.PX</div>
+        <div class="portrait-tag">&gt;///&lt; piu piu</div>
       </div>
 
       <div class="title-block">
-        <h1>AGAPORNIS.BBS &gt;///&lt;</h1>
-        <div class="sub">&lt;(=w=)&gt; cantinho nosso,, sem pressa</div>
+        <h1>nosso ninho &gt;///&lt;</h1>
+        <div class="sub">&lt;(=w=)&gt; um cantinho so nosso,, sem pressa</div>
       </div>
 
-      <div class="sys-box">
-        <div>NODE: <span class="live-dot">ONLINE</span></div>
-        <div>BIRDS: 02 (o.o)</div>
-        <div id="since">SINCE --/--/----</div>
+      <div class="date-box">
+        <div><span class="heart">♥</span> dois passarinhos</div>
+        <div id="since">desde --/--/----</div>
+        <div>sempre por perto</div>
       </div>
     </header>
 
     <div class="marquee-strip">
       <div>
-        (≧◡≦) oii &gt;///&lt; choveu roxo ai?? &lt;(=w=)&gt; segundo travesseiro eh lei &bull; acai &gt; pizza &bull; beijinho &gt; brigadeiro &bull; nao manda 3 audios seguidos pfvr
+        (≧◡≦) oii &gt;///&lt; choveu roxo ai?? &lt;(=w=)&gt; segundo travesseiro na parede eh lei &bull; acai &gt; pizza &bull; beijinho &gt; brigadeiro &bull; promete avisar qnd for dormir ta??
       </div>
     </div>
 
-    <nav class="tab-bar" aria-label="navegacao do forum">
+    <nav class="tab-bar" aria-label="navegacao">
       <div class="tab-links">
-        <a class="tab-pill" href="#sec-uptime">[01] tempo</a>
-        <a class="tab-pill" href="#sec-notes">[02] bilhetes</a>
-        <a class="tab-pill" href="#sec-roulette">[03] role</a>
-        <a class="tab-pill" href="#sec-radio">[04] somzin</a>
-        <a class="tab-pill" href="./lore.html">[05] +pagina</a>
+        <a class="tab-pill" href="#sec-uptime">tempo</a>
+        <a class="tab-pill" href="#sec-notes">bilhetes</a>
+        <a class="tab-pill" href="#sec-roulette">role</a>
+        <a class="tab-pill" href="#sec-radio">musica</a>
+        <a class="tab-pill" href="./lore.html">+pagina</a>
       </div>
-      <button class="px-btn" id="theme-btn" type="button">[CRT: OFF]</button>
+      <button class="px-btn" id="theme-btn" type="button">[noite]</button>
     </nav>
 
     <div class="layout">
       <aside class="sidebar">
         <div class="px-card">
-          <div class="px-card-head">▸ ficha do ninho &gt;///&lt;</div>
+          <div class="px-card-head">▸ coisinhas nossas</div>
           <div class="px-card-body">
-            <div class="member-row"><span>bicho</span><b>agapornis</b></div>
-            <div class="member-row"><span>cor</span><b>amarelo/verde</b></div>
-            <div class="member-row"><span>modo</span><b>2000s bbs</b></div>
-            <div class="member-row"><span>humor</span><b>&lt;(=w=)&gt;</b></div>
+            <div class="member-row"><span>bichinho</span><b>agapornis</b></div>
+            <div class="member-row"><span>doce</span><b>beijinho</b></div>
+            <div class="member-row"><span>lanche</span><b>acai</b></div>
+            <div class="member-row"><span>carro</span><b>celta branco</b></div>
           </div>
         </div>
 
         <div class="px-card">
-          <div class="px-card-head">▸ selos bobos</div>
+          <div class="px-card-head">▸ selinhos &gt;///&lt;</div>
           <div class="px-card-body sticker-grid">
-            <div class="sticker">&gt;///&lt;</div>
-            <div class="sticker">NO REPEATS</div>
-            <div class="sticker">CELTA.EXE</div>
-            <div class="sticker">GYRO PLS</div>
+            <div class="sticker">piu ♥ piu</div>
+            <div class="sticker">choveu roxo</div>
+            <div class="sticker">sunny &lt;3</div>
+            <div class="sticker">parte 4</div>
           </div>
         </div>
       </aside>
@@ -628,8 +645,8 @@
       <main class="content">
         <section id="sec-uptime" class="section-box">
           <div class="section-top">
-            <h2>[01] quanto tempo ja foi &lt;(=w=)&gt;</h2>
-            <span class="chip">AO VIVO</span>
+            <h2>quanto tempo a gente ta junto &lt;(=w=)&gt;</h2>
+            <span class="chip">contando</span>
           </div>
           <div class="section-body">
             <div class="timer-grid">
@@ -643,7 +660,7 @@
 
         <section id="sec-notes" class="section-box">
           <div class="section-top">
-            <h2>[02] mural de bilhetinhos &gt;///&lt;</h2>
+            <h2>bilhetinhos &gt;///&lt;</h2>
             <span class="chip" id="counter">0/38</span>
           </div>
           <div class="section-body">
@@ -655,7 +672,7 @@
             </div>
 
             <div class="archive-meta">
-              <span>ja abertos (clica neles)</span>
+              <span>ja abertos (clica pra reler)</span>
               <span id="counter-sub">0/38</span>
             </div>
             <div id="note-list"></div>
@@ -664,12 +681,12 @@
 
         <section id="sec-roulette" class="section-box">
           <div class="section-top">
-            <h2>[03] sorteio do poleiro (o.o)</h2>
-            <span class="chip">ALEATORIO</span>
+            <h2>o que a gente faz hoje? (o.o)</h2>
+            <span class="chip">sorteio</span>
           </div>
           <div class="section-body">
             <div class="roulette-box">
-              <div class="roulette-out" id="pick-out">clica ali pra decidir o rolê de hoje &lt;(=w=)&gt;</div>
+              <div class="roulette-out" id="pick-out">clica ali pra decidir o plano de hoje &lt;(=w=)&gt;</div>
               <button class="px-btn" id="pick-btn" type="button">[sortear]</button>
             </div>
           </div>
@@ -677,13 +694,13 @@
 
         <section id="sec-radio" class="section-box">
           <div class="section-top">
-            <h2>[04] radiozinha do ninho ~</h2>
+            <h2>nossa musiquinha ~</h2>
             <span class="chip" id="time">00:00 / 00:00</span>
           </div>
           <div class="section-body">
             <div class="jukebox-top">
               <div>♫ tocando: <b id="title"></b></div>
-              <span class="chip">LOOP: ON</span>
+              <span class="chip">repetindo</span>
             </div>
             <div class="jukebox-controls">
               <button class="px-btn" id="play-btn" type="button">[play]</button>
@@ -695,21 +712,21 @@
 
         <section class="section-box">
           <div class="section-top">
-            <h2>[PIN] lore fixada &gt;///&lt;</h2>
-            <span class="chip">MEMORIA</span>
+            <h2>coisinhas que eu guardo &gt;///&lt;</h2>
+            <span class="chip">fixado</span>
           </div>
           <div class="section-body lore-grid">
-            <div class="lore-post"><b>#01 americanas</b>ida aleatoria q virou tudo isso,, (´｡• ω •｡`)</div>
-            <div class="lore-post"><b>#02 mesa</b>beijinho, palha italiana, acai e torta de limao</div>
-            <div class="lore-post"><b>#03 poleiro</b>passarinho no celta branco e sunny de olho</div>
+            <div class="lore-post"><b>#01 americanas</b>uma ida aleatoria q virou tudo isso,, (´｡• ω •｡`)</div>
+            <div class="lore-post"><b>#02 comidinhas</b>beijinho, palha italiana, acai e torta de limao</div>
+            <div class="lore-post"><b>#03 poleiro</b>um agapornis no celta branco e sunny de olho</div>
           </div>
         </section>
       </main>
     </div>
 
     <footer class="bbs-footer">
-      <span>agapornis.bbs &gt;///&lt; so nosso</span>
-      <span>sobe ./bg-agapornis.jpeg junto do html</span>
+      <span>feito com carinho so pra gente &lt;(=w=)&gt;</span>
+      <span>agapornis ♥</span>
     </footer>
   </div>
 
@@ -776,7 +793,7 @@
       $('s').textContent = pad(sec % 60)
     }
 
-    $('since').textContent = 'SINCE ' + start.toLocaleDateString('pt-BR')
+    $('since').textContent = 'desde ' + start.toLocaleDateString('pt-BR')
     tick()
     setInterval(tick, 1000)
 
@@ -833,7 +850,7 @@
       unlocked.add(next)
       showNote(next)
       $('note-btn').textContent = unlocked.size === notes.length
-        ? '>> ver dnv (abriu tudo) <(=w=)>'
+        ? '>> ler dnv (abriu tudo) <(=w=)>'
         : '>> puxar outro bilhete <<'
     }
 
@@ -854,8 +871,8 @@
     }
 
     $('theme-btn').onclick = () => {
-      const on = document.body.classList.toggle('crt-night')
-      $('theme-btn').textContent = on ? '[CRT: ON]' : '[CRT: OFF]'
+      const on = document.body.classList.toggle('night')
+      $('theme-btn').textContent = on ? '[dia]' : '[noite]'
     }
 
     const audio = $('audio')
@@ -864,7 +881,7 @@
 
     $('play-btn').onclick = () => {
       if (audio.paused) {
-        audio.play().catch(() => $('title').textContent = 'erro: .mp3 n achado')
+        audio.play().catch(() => $('title').textContent = 'musica n encontrada')
       } else {
         audio.pause()
       }
