@@ -377,14 +377,14 @@
 
     @media (min-width: 821px) {
       .birb-widget.walking {
-        animation: piu-walk-bottom 26s ease-in-out infinite;
+        animation: piu-walk-bottom 72s ease-in-out infinite;
       }
       .birb-widget.walking:hover,
       .birb-widget.chat-open {
         animation-play-state: paused;
       }
       .birb-widget.walking .birb-stage {
-        animation: birb-stride 0.52s ease-in-out infinite;
+        animation: birb-stride 0.9s ease-in-out infinite;
       }
       .birb-widget.walking.facing-left .birb-sprite-img {
         transform: scaleX(-1);
@@ -393,9 +393,9 @@
 
     @keyframes piu-walk-bottom {
       0% { transform: translate3d(0, 0, 0); }
-      44% { transform: translate3d(calc(100vw - 245px), 0, 0); }
+      40% { transform: translate3d(calc(100vw - 245px), 0, 0); }
       50% { transform: translate3d(calc(100vw - 245px), 0, 0); }
-      94% { transform: translate3d(0, 0, 0); }
+      90% { transform: translate3d(0, 0, 0); }
       100% { transform: translate3d(0, 0, 0); }
     }
 
@@ -859,18 +859,23 @@
     let birbHistory = [], birbStateTimer = null, birbBusy = false
     const birbMem = { turns: 0, mentions: new Set(), lastTopic: '' }
 
-    let lastWalkX = 0
+    let lastWalkX = null
+    let walkDir = 1
     const walkLoop = () => {
       if (window.innerWidth <= 820) {
         birbWidget.classList.remove('facing-left')
+        lastWalkX = null
         requestAnimationFrame(walkLoop)
         return
       }
       const x = birbWidget.getBoundingClientRect().left
-      if (Math.abs(x - lastWalkX) > 0.6) {
-        birbWidget.classList.toggle('facing-left', x < lastWalkX)
-        lastWalkX = x
+      if (lastWalkX !== null) {
+        const dx = x - lastWalkX
+        if (dx < -0.15) walkDir = -1
+        else if (dx > 0.15) walkDir = 1
+        birbWidget.classList.toggle('facing-left', walkDir === -1)
       }
+      lastWalkX = x
       requestAnimationFrame(walkLoop)
     }
     requestAnimationFrame(walkLoop)
