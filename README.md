@@ -1,29 +1,55 @@
 <div align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=28&duration=700&pause=1000&repeat=false&color=A855F7&center=true&vCenter=true&width=260&height=48&lines=lovers" alt="lovers" />
-  <br />
-  <img src="https://img.shields.io/badge/html_%7C_css_%7C_js-581c87?style=flat-square" />
-  <img src="https://img.shields.io/badge/github_pages-a855f7?style=flat-square" />
+
+`ver 1.0  ✦  lovers  ✦  29/12/26`
+
 </div>
 
-<br />
+<table>
+  <tr>
+    <td width="24%" valign="top">
 
-a small single-page terminal-style site built to run on GitHub Pages.
+**♡ nav**
+- [what is this](#what-is-this)
+- [link](#link)
+- [files](#files)
 
-includes a live uptime counter, random notes without repeating the previous one, and a minimal local `.mp3` player.
+<br>
 
-### live page
+**☆ info**
+- html / css / js
+- github pages
+- cozy terminal vibe
 
-- [open lovers](https://d00dl4.github.io/Lovers/)
+<br>
 
-### files
+**✓ checklist**
+- [x] uptime counter
+- [x] random notes (no repeats)
+- [x] mp3 player
+- [ ] write more notes
 
-- `index.html` — layout, styles, timer, notes and audio player
-- `music.mp3` — local track played by the page
+    </td>
+    <td width="76%" valign="top">
 
----
+### <a name="what-is-this"></a>our little terminal corner
+
+just a small single-page site i made for me and my girlfriend,, nothing serious just a quiet place with a live counter, notes that dont repeat back to back, and a song playing
+
+`♡.｡.:*･ﾟ♡.｡.:*･ﾟ♡.｡.:*･ﾟ♡.｡.:*･ﾟ♡`
+
+### <a name="link"></a>page
+- [lovers](https://d00dl4.github.io/Lovers/)
+
+### <a name="files"></a>files
+- `index.html` — layout, timer, notes and audio player
+- `music.mp3` — the track
+
+    </td>
+  </tr>
+</table>
 
 <div align="center">
-  <a href="https://github.com/D00DL4">
-    <img src="https://img.shields.io/badge/D00DL4-7e22ce?style=flat-square&logo=github&logoColor=white&labelColor=0d1117" alt="D00DL4" />
-  </a>
+
+<sub>`✦ ours  ✦  dont break music.mp3 ✦`</sub>
+
 </div>
