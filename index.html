@@ -62,7 +62,10 @@
       display: flex;
       align-items: center;
       line-height: 1.45;
+      transition: opacity 0.15s ease;
     }
+
+    #note.fade { opacity: 0; }
 
     button {
       background: none;
@@ -72,11 +75,57 @@
       font-size: 12px;
       border-radius: 3px;
       cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, transform 0.08s ease;
     }
 
     button:hover { background: #a855f7; color: #0d1117; }
+    button:active { transform: scale(0.98); }
 
-    #note-btn { width: 100%; padding: 9px; }
+    #note-btn { width: 100%; padding: 10px; }
+
+    .list-wrap {
+      margin-top: 14px;
+    }
+
+    .list-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #8b949e;
+      margin-bottom: 8px;
+    }
+
+    .list-head span:last-child { color: #a855f7; }
+
+    #note-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+      gap: 4px;
+    }
+
+    .slot {
+      border: 1px solid #21262d;
+      border-radius: 2px;
+      padding: 3px 0;
+      font-size: 10px;
+      color: #484f58;
+      text-align: center;
+      cursor: default;
+      user-select: none;
+    }
+
+    .slot.open {
+      border-color: #7e22ce;
+      color: #a855f7;
+      cursor: pointer;
+    }
+
+    .slot.active {
+      background: #a855f7;
+      border-color: #a855f7;
+      color: #0d1117;
+      font-weight: 600;
+    }
 
     hr { border: 0; border-top: 1px solid #21262d; margin: 18px 0 14px; }
 
@@ -127,7 +176,15 @@
     </div>
 
     <div id="note">a gente não se aguenta.</div>
-    <button id="note-btn">cat random_note.txt</button>
+    <button id="note-btn">&gt; abrir um bilhete</button>
+
+    <div class="list-wrap">
+      <div class="list-head">
+        <span>bilhetes</span>
+        <span id="counter">0/38</span>
+      </div>
+      <div id="note-list"></div>
+    </div>
 
     <hr>
 
@@ -205,26 +262,61 @@
     tick()
     setInterval(tick, 1000)
 
-    // fila embaralhada: só repete depois de mostrar todas
-    let queue = []
-    let last = ''
+    // monta a listinha numerada
+    const listEl = $('note-list')
+    const counterEl = $('counter')
+    const unlocked = new Set()
+    let pool = []
+    let current = -1
 
-    function refill() {
-      queue = [...notes]
-      for (let i = queue.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1))
-        ;[queue[i], queue[j]] = [queue[j], queue[i]]
+    function showNote(i) {
+      current = i
+      const noteEl = $('note')
+      noteEl.classList.add('fade')
+      setTimeout(() => {
+        noteEl.textContent = notes[i]
+        noteEl.classList.remove('fade')
+      }, 120)
+
+      listEl.querySelectorAll('.slot').forEach((el, idx) => {
+        el.classList.toggle('open', unlocked.has(idx))
+        el.classList.toggle('active', idx === i)
+      })
+      counterEl.textContent = `${unlocked.size}/${notes.length}`
+    }
+
+    notes.forEach((_, i) => {
+      const el = document.createElement('div')
+      el.className = 'slot'
+      el.textContent = pad(i + 1)
+      el.onclick = () => {
+        if (unlocked.has(i)) showNote(i)
       }
-      if (queue.length > 1 && queue[queue.length - 1] === last) {
-        ;[queue[0], queue[queue.length - 1]] = [queue[queue.length - 1], queue[0]]
+      listEl.appendChild(el)
+    })
+    counterEl.textContent = `0/${notes.length}`
+
+    function refillPool() {
+      pool = notes.map((_, i) => i)
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[pool[i], pool[j]] = [pool[j], pool[i]]
+      }
+      if (pool.length > 1 && pool[pool.length - 1] === current) {
+        ;[pool[0], pool[pool.length - 1]] = [pool[pool.length - 1], pool[0]]
       }
     }
 
     $('note-btn').onclick = () => {
-      if (notes.length === 0) return
-      if (queue.length === 0) refill()
-      last = queue.pop()
-      $('note').textContent = last
+      if (!notes.length) return
+      if (!pool.length) refillPool()
+      const next = pool.pop()
+      unlocked.add(next)
+      showNote(next)
+
+      $('note-btn').textContent = unlocked.size === notes.length
+        ? '> ver de novo (todos abertos)'
+        : '> ler outra'
     }
 
     const audio = $('audio')
