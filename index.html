@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>agapornis.bbs // lovers >///<</title>
+  <title>agapornis.bbs // lovers &gt;///&lt;</title>
   <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
     * {
@@ -25,7 +25,7 @@
       --hot: #d946ef;
       --neon-purple: #a855f7;
       --shadow-hard: #090312;
-      --bg-tint: rgba(36, 16, 58, 0.35);
+      --bg-tint: rgba(36, 16, 58, 0.28);
     }
 
     body.crt-night {
@@ -39,11 +39,11 @@
       --ink-muted: #d8b4fe;
       --hot: #e879f9;
       --shadow-hard: #000000;
-      --bg-tint: rgba(9, 3, 18, 0.68);
+      --bg-tint: rgba(9, 3, 18, 0.65);
     }
 
     body {
-      background-color: var(--bg-tile);
+      background: transparent;
       color: var(--ink);
       font-family: 'VT323', monospace;
       font-size: 20px;
@@ -53,32 +53,28 @@
       overflow-x: hidden;
     }
 
-    /* camada fixa de fundo pro passarinho aparecer no canto direito sem depender de trucagem do body */
     .bg-layer {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: 0;
       background-color: var(--bg-tile);
-      background-image:
-        linear-gradient(45deg, rgba(168, 85, 247, 0.14) 25%, transparent 25%),
-        linear-gradient(-45deg, rgba(168, 85, 247, 0.14) 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, rgba(0, 0, 0, 0.25) 75%),
-        linear-gradient(-45deg, transparent 75%, rgba(0, 0, 0, 0.25) 75%),
-        url('./bg-agapornis.jpg');
-      background-size: 24px 24px, 24px 24px, 24px 24px, 24px 24px, cover;
-      background-position: 0 0, 0 12px, 12px -12px, -12px 0, 82% center;
-      background-repeat: repeat, repeat, repeat, repeat, no-repeat;
+      background-image: url('./bg-agapornis.jpeg');
+      background-size: cover;
+      background-position: right center;
+      background-repeat: no-repeat;
     }
 
     .bg-tint {
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: 1;
       background: var(--bg-tint);
       pointer-events: none;
     }
 
     .bbs-wrap {
+      position: relative;
+      z-index: 2;
       max-width: 860px;
       margin: 0 auto;
       background: var(--paper);
@@ -579,7 +575,7 @@
 
       <div class="title-block">
         <h1>AGAPORNIS.BBS &gt;///&lt;</h1>
-        <div class="sub"><(=w=)> cantinho nosso,, sem pressa</div>
+        <div class="sub">&lt;(=w=)&gt; cantinho nosso,, sem pressa</div>
       </div>
 
       <div class="sys-box">
@@ -647,7 +643,7 @@
 
         <section id="sec-notes" class="section-box">
           <div class="section-top">
-            <h2>[02] mural de bilhetinhos >///<</h2>
+            <h2>[02] mural de bilhetinhos &gt;///&lt;</h2>
             <span class="chip" id="counter">0/38</span>
           </div>
           <div class="section-body">
@@ -699,7 +695,7 @@
 
         <section class="section-box">
           <div class="section-top">
-            <h2>[PIN] lore fixada >///<</h2>
+            <h2>[PIN] lore fixada &gt;///&lt;</h2>
             <span class="chip">MEMORIA</span>
           </div>
           <div class="section-body lore-grid">
@@ -713,7 +709,7 @@
 
     <footer class="bbs-footer">
       <span>agapornis.bbs &gt;///&lt; so nosso</span>
-      <span>sobe ./bg-agapornis.jpg junto do html</span>
+      <span>sobe ./bg-agapornis.jpeg junto do html</span>
     </footer>
   </div>
 
@@ -724,7 +720,7 @@
       'um agapornis pousando num celta branco <(=w=)>',
       'choveu roxo ai?? juro q apontei pro ceu >///<',
       'parte 4: inquebraveis.',
-      'se eu perdesse a memoria ia escolher vc dnv (⁄ ⁄&gt;⁄ ⁄&lt;⁄ ⁄)',
+      'se eu perdesse a memoria ia escolher vc dnv (⁄ ⁄>⁄ ⁄<⁄ ⁄)',
       'excecao oficial da lista de nao mexe.',
       'prometo nao mandar 3 audios seguidos.. talvez.',
       'prioridade: esperar o gyro spawnar.',
