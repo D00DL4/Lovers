@@ -13,7 +13,7 @@ includes a live uptime counter, random notes without repeating the previous one,
 
 ### live page
 
-- [open lovers](https://d00dl4.github.io/lovers)
+- [open lovers](https://d00dl4.github.io/Lovers/)
 
 ### files
 
