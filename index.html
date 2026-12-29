@@ -4,8 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>nosso cantinho &gt;///&lt;</title>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap" rel="stylesheet">
   <style>
+    @font-face {
+      font-family: 'ByteBounce';
+      src: url('./ByteBounce.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Cyberwave2000';
+      src: url('./Cyberwave2000-Regular.otf') format('opentype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,42 +29,134 @@
     }
 
     :root {
-      --bg-fallback: #22133d;
-      --shell-bg: rgba(252, 247, 255, 0.90);
-      --shell-border: #c4a7e7;
-      --window-bar: linear-gradient(90deg, #d8b4fe 0%, #f5d0fe 52%, #fef08a 100%);
-      --card-bg: #ffffff;
-      --card-soft: #faf5ff;
-      --border-soft: #d6bcfa;
-      --border-dashed: #c084fc;
-      --ink: #3b2459;
-      --ink-soft: #704b9c;
-      --pink-accent: #d946ef;
-      --mint-border: #bbf7d0;
-      --mint-bg: #f0fdf4;
-      --butter-bg: #fefce8;
-      --butter-border: #fde047;
-      --bg-tint: rgba(20, 10, 42, 0.16);
-      --shadow-soft: 0 6px 20px rgba(27, 12, 54, 0.28);
+      --font-display: 'Cyberwave2000', 'Silkscreen', monospace;
+      --font-pixel: 'ByteBounce', 'VT323', monospace;
+      --font-body: 'ByteBounce', 'VT323', monospace;
+
+      --bg-fallback: #19122e;
+      --bg-tint: rgba(12, 8, 28, 0.14);
+
+      --shell-bg: rgba(29, 20, 48, 0.87);
+      --shell-check: rgba(196, 152, 232, 0.06);
+      --shell-border: rgba(203, 166, 247, 0.50);
+      --shell-inset: rgba(253, 230, 138, 0.08);
+      --lace-color: rgba(224, 195, 252, 0.42);
+      --shadow-soft: 0 10px 30px rgba(7, 4, 18, 0.65);
+
+      --window-bar: linear-gradient(90deg, #392259 0%, #6b386c 48%, #965a74 82%, #593b75 100%);
+      --window-border: rgba(249, 168, 212, 0.38);
+      --window-title: #fef3c7;
+      --window-shadow: 0 1px 0 rgba(19, 11, 34, 0.9);
+
+      --marquee-bg: rgba(18, 13, 33, 0.90);
+      --marquee-border: rgba(167, 139, 250, 0.32);
+      --marquee-ink: #e9d5ff;
+
+      --ink: #f4eafb;
+      --ink-soft: #cbb5e0;
+      --ink-gold: #fde68a;
+      --ink-rose: #f9a8d4;
+      --ink-sky: #bae6fd;
+      --ink-mint: #bbf7d0;
+
+      --about-bg: rgba(28, 33, 60, 0.92);
+      --about-head: linear-gradient(180deg, #323c6b 0%, #262e54 100%);
+      --about-head-ink: #bae6fd;
+      --about-border: rgba(147, 197, 253, 0.38);
+      --about-dot: rgba(147, 197, 253, 0.25);
+
+      --nav-bg: rgba(41, 25, 56, 0.92);
+      --nav-head: linear-gradient(180deg, #5e315c 0%, #442347 100%);
+      --nav-head-ink: #fbcfe8;
+      --nav-border: rgba(244, 114, 182, 0.36);
+
+      --welcome-bg: rgba(42, 27, 62, 0.90);
+      --welcome-border: rgba(232, 148, 184, 0.58);
+      --divider-ink: #f2b8a2;
+
+      --nb-mat: rgba(26, 46, 41, 0.92);
+      --nb-mat-border: rgba(110, 173, 145, 0.48);
+      --nb-paper: rgba(44, 31, 49, 0.96);
+      --nb-line: rgba(253, 230, 138, 0.08);
+      --nb-border: rgba(252, 211, 77, 0.42);
+      --nb-ink: #fef3c7;
+
+      --slot-bg: rgba(28, 19, 36, 0.72);
+      --slot-border: rgba(216, 180, 254, 0.26);
+      --slot-ink: #bfa8d4;
+      --slot-open-bg: linear-gradient(180deg, #fde68a 0%, #eab308 100%);
+      --slot-open-border: #fef08a;
+      --slot-open-ink: #2a1808;
+      --slot-active-bg: #a24874;
+      --slot-active-border: #fde68a;
+      --slot-active-ink: #fef9c3;
+
+      --polka-bg: rgba(27, 21, 47, 0.88);
+      --polka-dot: rgba(244, 114, 182, 0.16);
+      --polka-border: rgba(192, 132, 252, 0.34);
+
+      --roulette-bg: rgba(45, 28, 61, 0.94);
+      --roulette-border: rgba(249, 168, 212, 0.42);
+      --roulette-out: rgba(22, 14, 34, 0.86);
+
+      --lore-bg: rgba(24, 39, 46, 0.94);
+      --lore-border: rgba(134, 239, 172, 0.36);
+
+      --avatar-bg: rgba(31, 22, 52, 0.92);
+      --avatar-border: rgba(216, 180, 254, 0.48);
+
+      --days-bg: linear-gradient(180deg, #3c2254 0%, #61305c 58%, #804856 100%);
+      --days-border: rgba(252, 211, 77, 0.44);
+      --days-inset: rgba(254, 243, 199, 0.12);
+      --days-clock-bg: rgba(20, 12, 34, 0.72);
+
+      --todo-bg: rgba(26, 36, 48, 0.92);
+      --todo-head: linear-gradient(180deg, #2d5447 0%, #203c33 100%);
+      --todo-head-ink: #bbf7d0;
+      --todo-border: rgba(110, 231, 183, 0.34);
+      --todo-dot: rgba(134, 239, 172, 0.20);
+
+      --footer-bg: rgba(24, 16, 40, 0.86);
+      --footer-border: rgba(216, 180, 254, 0.32);
+
+      --dock-bg: rgba(22, 15, 38, 0.92);
+      --dock-border: rgba(249, 168, 212, 0.42);
+      --bar-bg: rgba(58, 41, 86, 0.85);
+
+      --birb-chat-bg: rgba(26, 17, 44, 0.95);
+      --birb-chat-head: linear-gradient(90deg, #472863 0%, #703966 65%, #3d5a52 100%);
     }
 
-    body.night {
-      --bg-fallback: #0e071f;
-      --shell-bg: rgba(27, 15, 48, 0.89);
-      --shell-border: #7c3aed;
-      --window-bar: linear-gradient(90deg, #4c1d95 0%, #701a75 55%, #581c87 100%);
-      --card-bg: rgba(36, 20, 64, 0.95);
-      --card-soft: rgba(45, 25, 79, 0.92);
-      --border-soft: #6d28d9;
-      --border-dashed: #a855f7;
-      --ink: #f3e8ff;
-      --ink-soft: #d8b4fe;
-      --pink-accent: #f0abfc;
-      --mint-border: #4c1d95;
-      --mint-bg: rgba(35, 22, 64, 0.94);
-      --butter-bg: rgba(49, 28, 79, 0.95);
-      --butter-border: #c084fc;
-      --bg-tint: rgba(9, 4, 22, 0.50);
+    body.aurora {
+      --bg-fallback: #3a2b54;
+      --bg-tint: rgba(235, 200, 225, 0.10);
+      --shell-bg: rgba(68, 48, 92, 0.86);
+      --shell-check: rgba(253, 230, 138, 0.06);
+      --shell-border: rgba(249, 190, 215, 0.62);
+      --shell-inset: rgba(255, 245, 230, 0.14);
+      --lace-color: rgba(254, 240, 245, 0.56);
+      --window-bar: linear-gradient(90deg, #7e569c 0%, #b56d96 50%, #c98c84 100%);
+      --marquee-bg: rgba(52, 35, 72, 0.90);
+      --about-bg: rgba(48, 54, 90, 0.90);
+      --about-head: linear-gradient(180deg, #53629c 0%, #3d487a 100%);
+      --nav-bg: rgba(74, 48, 86, 0.90);
+      --nav-head: linear-gradient(180deg, #8c4d78 0%, #68385c 100%);
+      --welcome-bg: rgba(76, 52, 92, 0.88);
+      --welcome-border: rgba(253, 214, 180, 0.62);
+      --nb-mat: rgba(44, 72, 64, 0.90);
+      --nb-paper: rgba(72, 52, 74, 0.94);
+      --polka-bg: rgba(58, 42, 82, 0.86);
+      --roulette-bg: rgba(78, 50, 90, 0.92);
+      --roulette-out: rgba(44, 28, 58, 0.82);
+      --lore-bg: rgba(44, 68, 74, 0.92);
+      --avatar-bg: rgba(62, 46, 86, 0.90);
+      --days-bg: linear-gradient(180deg, #6e4582 0%, #99557a 55%, #b87373 100%);
+      --todo-bg: rgba(46, 62, 76, 0.90);
+      --todo-head: linear-gradient(180deg, #437864 0%, #305749 100%);
+      --footer-bg: rgba(54, 36, 74, 0.88);
+      --dock-bg: rgba(52, 35, 72, 0.92);
+      --birb-chat-bg: rgba(54, 36, 74, 0.95);
+      --birb-chat-head: linear-gradient(90deg, #754c91 0%, #a35c86 65%, #4a7868 100%);
     }
 
     html, body {
@@ -58,14 +166,15 @@
 
     body {
       color: var(--ink);
-      font-family: 'Nunito', sans-serif;
-      font-size: 13.5px;
-      line-height: 1.55;
-      padding: 22px 12px 76px;
+      font-family: var(--font-body);
+      font-weight: 400;
+      font-size: 17px;
+      line-height: 1.35;
+      letter-spacing: 0.2px;
+      padding: 20px 12px 92px;
       overflow-x: hidden;
     }
 
-    /* fundo com o agapornis no canto direito */
     .bg-layer {
       position: fixed;
       inset: 0;
@@ -92,7 +201,6 @@
       pointer-events: none;
     }
 
-    /* moldura externa com renda no topo e xadrez pastel */
     .site-shell {
       position: relative;
       z-index: 2;
@@ -100,26 +208,26 @@
       margin: 0 auto;
       background-color: var(--shell-bg);
       background-image:
-        linear-gradient(90deg, rgba(192, 132, 252, 0.08) 50%, transparent 50%),
-        linear-gradient(rgba(192, 132, 252, 0.08) 50%, transparent 50%);
+        linear-gradient(90deg, var(--shell-check) 50%, transparent 50%),
+        linear-gradient(var(--shell-check) 50%, transparent 50%);
       background-size: 18px 18px;
       border: 2px solid var(--shell-border);
       border-radius: 14px;
-      box-shadow: var(--shadow-soft), inset 0 0 0 4px rgba(255, 255, 255, 0.45);
+      box-shadow: var(--shadow-soft), inset 0 0 0 3px var(--shell-inset);
+      backdrop-filter: blur(4px);
       padding: 12px;
     }
 
     .lace-top {
       height: 12px;
       margin: -4px -4px 10px;
-      background-image: radial-gradient(circle at 10px 12px, transparent 6px, rgba(255, 255, 255, 0.85) 6.5px, rgba(255, 255, 255, 0.85) 9px, transparent 9.5px);
+      background-image: radial-gradient(circle at 10px 12px, transparent 6px, var(--lace-color) 6.5px, var(--lace-color) 9px, transparent 9.5px);
       background-size: 20px 12px;
-      opacity: 0.9;
     }
 
     .window-bar {
       background: var(--window-bar);
-      border: 1.5px solid var(--border-soft);
+      border: 1.5px solid var(--window-border);
       border-radius: 9px 9px 0 0;
       padding: 6px 12px;
       display: flex;
@@ -129,41 +237,40 @@
     }
 
     .window-title {
-      font-family: 'Silkscreen', monospace;
-      font-size: 11px;
-      color: #4c1d95;
-      text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    body.night .window-title {
-      color: #fef08a;
-      text-shadow: 1px 1px 0 #1e0b36;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 13px;
+      letter-spacing: 0.6px;
+      color: var(--window-title);
+      text-shadow: var(--window-shadow);
     }
 
     .mini-win-btn {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
-      padding: 3px 8px;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.4px;
+      padding: 3px 10px;
       border-radius: 6px;
-      border: 1.5px solid var(--border-soft);
-      background: rgba(255, 255, 255, 0.82);
-      color: #4c1d95;
+      border: 1.5px solid rgba(253, 230, 138, 0.55);
+      background: rgba(24, 15, 42, 0.72);
+      color: var(--ink-gold);
       cursor: pointer;
       transition: transform 0.1s ease, background 0.15s ease;
     }
 
     .mini-win-btn:hover {
-      background: #fef08a;
+      background: rgba(253, 230, 138, 0.9);
+      color: #2c1810;
       transform: translateY(-1px);
     }
 
-    /* banner usando <img> real com fallback de extensao */
     .hero-banner {
       position: relative;
-      height: 185px;
-      border-left: 1.5px solid var(--border-soft);
-      border-right: 1.5px solid var(--border-soft);
-      background: linear-gradient(135deg, #2b1654, #5b21b6);
+      height: 186px;
+      border-left: 1.5px solid var(--window-border);
+      border-right: 1.5px solid var(--window-border);
+      background: linear-gradient(135deg, #2b1654, #5b2c6f);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -188,7 +295,7 @@
     .hero-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(ellipse at center, rgba(38, 18, 76, 0.34) 0%, rgba(38, 18, 76, 0.06) 72%);
+      background: radial-gradient(ellipse at center, rgba(28, 16, 52, 0.42) 0%, rgba(28, 16, 52, 0.08) 72%);
       z-index: 1;
     }
 
@@ -198,42 +305,50 @@
     }
 
     .hero-title h1 {
-      font-family: 'Silkscreen', monospace;
-      font-size: 24px;
-      color: #ffffff;
-      text-shadow: 0 2px 0 #4c1d95, 0 0 12px rgba(240, 171, 252, 0.95);
-      letter-spacing: 0.5px;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 32px;
+      line-height: 1.1;
+      color: #fffbeb;
+      text-shadow: 0 2px 0 #3a1a5e, 0 0 14px rgba(244, 114, 182, 0.85);
+      letter-spacing: 1px;
     }
 
     .hero-title p {
-      font-size: 13.5px;
-      color: #fef9c3;
-      font-weight: 800;
-      text-shadow: 0 1px 4px rgba(24, 10, 48, 0.95);
-      margin-top: 3px;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 18px;
+      color: #fde68a;
+      text-shadow: 0 1px 5px rgba(18, 8, 36, 0.95);
+      margin-top: 4px;
     }
 
     .hero-pill {
       margin-top: 8px;
-      background: rgba(255, 255, 255, 0.88);
-      color: #581c87;
-      border: 1.5px dashed #c084fc;
+      background: rgba(24, 15, 42, 0.82);
+      color: #fef3c7;
+      border: 1.5px dashed rgba(253, 230, 138, 0.65);
       border-radius: 999px;
-      padding: 3px 11px;
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
+      padding: 3px 13px;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.5px;
     }
 
     .marquee-bar {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border-soft);
+      background: var(--marquee-bg);
+      border: 1.5px solid var(--marquee-border);
       border-radius: 0 0 9px 9px;
       padding: 5px 10px;
       margin-bottom: 12px;
       overflow: hidden;
       white-space: nowrap;
-      font-size: 12px;
-      color: var(--ink-soft);
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.4px;
+      color: var(--marquee-ink);
     }
 
     .marquee-bar span {
@@ -244,7 +359,7 @@
 
     @keyframes marquee {
       0% { transform: translateX(0); }
-      100% { transform: translateX(-200%); }
+      100% { transform: translateX(-100%); }
     }
 
     .three-col {
@@ -255,115 +370,100 @@
     }
 
     .box {
-      background: var(--card-bg);
-      border: 1.5px solid var(--border-soft);
       border-radius: 10px;
       overflow: hidden;
       margin-bottom: 12px;
-      box-shadow: 0 3px 0 rgba(192, 132, 252, 0.22);
+      box-shadow: 0 4px 12px rgba(8, 5, 20, 0.32);
     }
 
-    .box:last-child {
-      margin-bottom: 0;
-    }
+    .box:last-child { margin-bottom: 0; }
 
     .box-head {
-      background: linear-gradient(180deg, #f3e8ff 0%, #e9d5ff 100%);
-      border-bottom: 1.5px dashed var(--border-dashed);
-      padding: 5px 9px;
+      padding: 6px 8px;
       text-align: center;
-      font-family: 'Silkscreen', monospace;
-      font-size: 10px;
-      color: #6b21a8;
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 11.5px;
+      letter-spacing: 0.4px;
+      border-bottom: 1.5px dashed rgba(255, 255, 255, 0.22);
     }
 
-    body.night .box-head {
-      background: linear-gradient(180deg, #4c1d95 0%, #3b0764 100%);
-      color: #fef08a;
-    }
+    .box-body { padding: 10px; }
 
-    .box-body {
-      padding: 10px;
-    }
+    .box-nav { background: var(--nav-bg); border: 1.5px solid var(--nav-border); }
+    .box-nav .box-head { background: var(--nav-head); color: var(--nav-head-ink); border-bottom-color: var(--nav-border); }
 
-    .nav-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .box-about { background: var(--about-bg); border: 1.5px solid var(--about-border); }
+    .box-about .box-head { background: var(--about-head); color: var(--about-head-ink); border-bottom-color: var(--about-border); }
+
+    .box-todo { background: var(--todo-bg); border: 1.5px solid var(--todo-border); }
+    .box-todo .box-head { background: var(--todo-head); color: var(--todo-head-ink); border-bottom-color: var(--todo-border); }
+
+    .nav-stack { display: flex; flex-direction: column; gap: 6px; }
 
     .nav-gloss {
       display: flex;
       align-items: center;
       gap: 6px;
       text-decoration: none;
-      padding: 5px 8px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: #4c1d95;
-      background: linear-gradient(180deg, #fefce8 0%, #fef08a 52%, #fde047 100%);
-      border: 1.5px solid #eab308;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      padding: 5.5px 9px;
+      border-radius: 7px;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 16px;
+      letter-spacing: 0.3px;
+      line-height: 1.15;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.34), 0 2px 0 rgba(10, 6, 22, 0.45);
       transition: transform 0.1s ease, filter 0.15s ease;
     }
 
-    .nav-gloss.lilac {
-      background: linear-gradient(180deg, #fdf4ff 0%, #f5d0fe 52%, #e879f9 100%);
-      border-color: #c026d3;
-      color: #4a044e;
-    }
-
-    .nav-gloss.mint {
-      background: linear-gradient(180deg, #f0fdf4 0%, #bbf7d0 52%, #86efac 100%);
-      border-color: #22c55e;
-      color: #14532d;
-    }
-
-    .nav-gloss:hover {
-      transform: translateX(3px);
-      filter: brightness(1.05);
-    }
+    .nav-gloss.honey { background: linear-gradient(180deg, #b5842a 0%, #8a5f1a 52%, #6e4813 100%); border: 1.5px solid #fde68a; color: #fffbeb; }
+    .nav-gloss.rose { background: linear-gradient(180deg, #b85880 0%, #8c3d60 52%, #6e2d4b 100%); border: 1.5px solid #f9a8d4; color: #fff1f2; }
+    .nav-gloss.moss { background: linear-gradient(180deg, #438a68 0%, #2e664d 52%, #224d3a 100%); border: 1.5px solid #86efac; color: #ecfdf5; }
+    .nav-gloss.sky { background: linear-gradient(180deg, #4678ab 0%, #315985 52%, #244163 100%); border: 1.5px solid #93c5fd; color: #eff6ff; }
+    .nav-gloss:hover { transform: translateX(3px); filter: brightness(1.12); }
 
     .mini-info-row {
       display: flex;
       justify-content: space-between;
-      font-size: 12px;
+      font-family: var(--font-pixel);
+      font-size: 15.5px;
       padding: 3px 0;
-      border-bottom: 1px dotted var(--border-soft);
+      border-bottom: 1px dotted var(--about-dot);
     }
 
-    .mini-info-row:last-child {
-      border-bottom: 0;
-    }
+    .mini-info-row span { color: var(--ink-sky); opacity: 0.85; }
+    .mini-info-row b { font-weight: 400; color: #fef3c7; }
+    .mini-info-row:last-child { border-bottom: 0; }
 
     .welcome-card {
-      background: var(--card-bg);
-      border: 2px dashed var(--border-dashed);
+      background: var(--welcome-bg);
+      border: 2px dashed var(--welcome-border);
       border-radius: 12px;
       padding: 14px 16px;
       margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(10, 6, 22, 0.30);
     }
 
     .welcome-title {
-      font-family: 'Silkscreen', monospace;
-      font-size: 13px;
-      color: var(--pink-accent);
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-size: 17px;
+      letter-spacing: 0.6px;
+      color: var(--ink-rose);
       margin-bottom: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .welcome-text {
-      font-size: 13.5px;
-      color: var(--ink);
-      margin-bottom: 10px;
-    }
+    .welcome-title span:last-child { font-family: var(--font-pixel); font-size: 16px; color: var(--ink-gold); }
+    .welcome-text { font-family: var(--font-pixel); font-size: 18px; line-height: 1.3; color: var(--ink); margin-bottom: 10px; }
+    .welcome-text b { font-weight: 400; color: var(--ink-gold); }
 
     .pixel-divider {
       text-align: center;
-      color: var(--border-dashed);
+      color: var(--divider-ink);
       letter-spacing: 6px;
       font-size: 13px;
       margin: 10px 0;
@@ -376,27 +476,31 @@
       gap: 6px;
       background: repeating-linear-gradient(
         45deg,
-        rgba(233, 213, 255, 0.45),
-        rgba(233, 213, 255, 0.45) 6px,
-        rgba(254, 249, 195, 0.45) 6px,
-        rgba(254, 249, 195, 0.45) 12px
+        rgba(88, 52, 108, 0.42),
+        rgba(88, 52, 108, 0.42) 6px,
+        rgba(46, 56, 88, 0.42) 6px,
+        rgba(46, 56, 88, 0.42) 12px
       );
-      border: 1.5px solid var(--border-soft);
+      border: 1.5px solid rgba(216, 180, 254, 0.30);
       border-radius: 10px;
       padding: 7px;
       margin-bottom: 12px;
     }
 
     .stamp {
-      background: var(--card-bg);
-      border: 1.5px dotted var(--border-dashed);
       border-radius: 6px;
       padding: 6px 4px;
       text-align: center;
-      font-family: 'Silkscreen', monospace;
-      font-size: 8.5px;
-      color: var(--ink-soft);
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 14px;
+      letter-spacing: 0.4px;
     }
+
+    .stamp.s1 { background: rgba(84, 58, 24, 0.85); border: 1.5px dotted #fde68a; color: #fef3c7; }
+    .stamp.s2 { background: rgba(62, 36, 92, 0.85); border: 1.5px dotted #c4b5fd; color: #ede9fe; }
+    .stamp.s3 { background: rgba(29, 54, 84, 0.85); border: 1.5px dotted #93c5fd; color: #e0f2fe; }
+    .stamp.s4 { background: rgba(84, 34, 62, 0.85); border: 1.5px dotted #f9a8d4; color: #fce7f3; }
 
     .center-split {
       display: grid;
@@ -406,22 +510,22 @@
     }
 
     .notebook-box {
-      background: var(--mint-bg);
-      border: 2px solid var(--mint-border);
+      background: var(--nb-mat);
+      border: 2px solid var(--nb-mat-border);
       border-radius: 12px;
       padding: 10px;
-      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.65);
+      box-shadow: inset 0 0 0 2px rgba(187, 247, 208, 0.12), 0 4px 12px rgba(8, 5, 20, 0.34);
     }
 
     .notebook-paper {
-      background-color: var(--butter-bg);
+      background-color: var(--nb-paper);
       background-image: repeating-linear-gradient(
         0deg,
         transparent,
         transparent 23px,
-        rgba(168, 85, 247, 0.14) 24px
+        var(--nb-line) 24px
       );
-      border: 1.5px dashed var(--butter-border);
+      border: 1.5px dashed var(--nb-border);
       border-radius: 8px;
       padding: 12px;
     }
@@ -430,158 +534,124 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-family: 'Silkscreen', monospace;
-      font-size: 10px;
-      color: var(--ink-soft);
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0.4px;
+      color: var(--ink-gold);
       margin-bottom: 8px;
     }
 
     #note {
-      font-family: 'VT323', monospace;
-      font-size: 24px;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 25px;
       line-height: 1.2;
       min-height: 68px;
       display: flex;
       align-items: center;
-      color: var(--ink);
+      color: var(--nb-ink);
       margin-bottom: 10px;
       transition: opacity 0.14s ease;
     }
 
-    #note.fade {
-      opacity: 0;
-    }
+    #note.fade { opacity: 0; }
 
-    .btn-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 10px;
-    }
+    .btn-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
 
     .cute-btn {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9.5px;
-      padding: 7px 10px;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      padding: 6px 12px;
       border-radius: 8px;
-      border: 1.5px solid #a855f7;
-      background: linear-gradient(180deg, #f5d0fe 0%, #d8b4fe 100%);
-      color: #3b0764;
+      border: 1.5px solid #f9a8d4;
+      background: linear-gradient(180deg, #b85880 0%, #823558 100%);
+      color: #fff1f2;
       cursor: pointer;
-      box-shadow: 0 2px 0 #9333ea;
-      transition: transform 0.08s ease;
+      box-shadow: 0 2px 0 #4a1c32;
+      transition: transform 0.08s ease, filter 0.12s ease;
     }
 
-    .cute-btn.primary {
-      flex: 1;
-      background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
-      border-color: #ca8a04;
-      box-shadow: 0 2px 0 #a16207;
-      color: #422006;
-    }
-
-    .cute-btn:hover {
-      filter: brightness(1.04);
-    }
-
-    .cute-btn:active {
-      transform: translateY(2px);
-      box-shadow: none;
-    }
+    .cute-btn.primary { flex: 1; background: linear-gradient(180deg, #e5b84b 0%, #b58424 100%); border-color: #fef08a; box-shadow: 0 2px 0 #5e410d; color: #241504; }
+    .cute-btn.moss { background: linear-gradient(180deg, #4b9672 0%, #2f664d 100%); border-color: #bbf7d0; box-shadow: 0 2px 0 #163628; color: #ecfdf5; }
+    .cute-btn.cfg-sm { padding: 4px 10px; font-size: 13.5px; }
+    .cute-btn:hover { filter: brightness(1.09); }
+    .cute-btn:active { transform: translateY(2px); box-shadow: none; }
 
     #note-list {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
       gap: 4px;
       margin-top: 6px;
     }
 
     .slot {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid var(--border-soft);
+      background: var(--slot-bg);
+      border: 1px solid var(--slot-border);
       border-radius: 5px;
       padding: 3px 0;
-      font-family: 'Silkscreen', monospace;
-      font-size: 8.5px;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 13px;
       text-align: center;
-      color: var(--ink-soft);
-      opacity: 0.65;
+      color: var(--slot-ink);
+      opacity: 0.72;
       user-select: none;
     }
 
-    .slot.open {
-      background: #fef08a;
-      border-color: #ca8a04;
-      color: #3b0764;
-      opacity: 1;
-      cursor: pointer;
-    }
-
-    .slot.open:hover {
-      background: #f0abfc;
-      border-color: #a21caf;
-    }
-
-    .slot.active {
-      background: #7e22ce;
-      border-color: #4c1d95;
-      color: #fef08a;
-    }
+    .slot.open { background: var(--slot-open-bg); border-color: var(--slot-open-border); color: var(--slot-open-ink); opacity: 1; cursor: pointer; }
+    .slot.open:hover { background: linear-gradient(180deg, #fbcfe8 0%, #d96ba0 100%); border-color: #fff1f2; }
+    .slot.active { background: var(--slot-active-bg); border-color: var(--slot-active-border); color: var(--slot-active-ink); }
 
     .polka-box {
-      background-color: var(--card-soft);
-      background-image: radial-gradient(rgba(217, 70, 239, 0.16) 1.5px, transparent 1.5px);
+      background-color: var(--polka-bg);
+      background-image: radial-gradient(var(--polka-dot) 1.5px, transparent 1.5px);
       background-size: 12px 12px;
-      border: 1.5px solid var(--border-soft);
+      border: 1.5px solid var(--polka-border);
       border-radius: 12px;
       padding: 10px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      box-shadow: 0 4px 12px rgba(8, 5, 20, 0.30);
     }
 
-    .mini-panel {
-      background: var(--card-bg);
-      border: 1.5px dashed var(--border-dashed);
-      border-radius: 8px;
-      padding: 9px;
-    }
+    .mini-panel { border-radius: 8px; padding: 9px; }
+    .mini-panel.roulette { background: var(--roulette-bg); border: 1.5px dashed var(--roulette-border); }
+    .mini-panel.lore { background: var(--lore-bg); border: 1.5px dashed var(--lore-border); }
 
-    .mini-panel h3 {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9.5px;
-      color: var(--pink-accent);
-      margin-bottom: 6px;
-    }
+    .mini-panel h3 { font-family: var(--font-display); font-weight: 400; font-size: 11.5px; letter-spacing: 0.4px; margin-bottom: 6px; }
+    .mini-panel.roulette h3 { color: var(--ink-rose); }
+    .mini-panel.lore h3 { color: var(--ink-mint); }
 
     #pick-out {
-      font-size: 13px;
-      font-weight: 700;
-      background: var(--card-soft);
+      font-family: var(--font-pixel);
+      font-size: 17px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--nb-ink);
+      background: var(--roulette-out);
+      border: 1px solid rgba(249, 168, 212, 0.25);
       border-radius: 6px;
       padding: 7px 8px;
-      margin-bottom: 7px;
+      margin-bottom: 8px;
       min-height: 44px;
       display: flex;
       align-items: center;
     }
 
-    .mini-lore {
-      font-size: 12px;
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+    .mini-lore { font-family: var(--font-pixel); font-size: 16px; line-height: 1.25; color: #e0f2fe; display: flex; flex-direction: column; gap: 5px; }
 
-    /* icone novo do agapornis */
     .avatar-lace {
-      background: var(--card-bg);
-      border: 2px dotted var(--border-dashed);
+      background: var(--avatar-bg);
+      border: 2px dotted var(--avatar-border);
       border-radius: 12px;
       padding: 9px;
       text-align: center;
       margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(8, 5, 20, 0.34);
     }
 
     .avatar-lace img {
@@ -589,163 +659,204 @@
       height: 132px;
       object-fit: cover;
       border-radius: 10px;
-      border: 2px solid var(--border-soft);
+      border: 2px solid rgba(253, 230, 138, 0.45);
       display: block;
       margin: 0 auto 6px;
       image-rendering: pixelated;
     }
 
-    .avatar-cap {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
-      color: var(--ink-soft);
-    }
-
-    .todo-list {
-      list-style: none;
-      font-size: 12px;
-    }
-
-    .todo-list li {
-      padding: 3px 0;
-      border-bottom: 1px dotted var(--border-soft);
-    }
-
-    .todo-list li:last-child {
-      border-bottom: 0;
-    }
+    .avatar-cap { font-family: var(--font-pixel); font-weight: 400; font-size: 14.5px; letter-spacing: 0.4px; color: var(--ink-gold); }
 
     .days-card {
-      background: linear-gradient(180deg, #fdf4ff 0%, #f3e8ff 55%, #fef9c3 100%);
-      border: 2px solid var(--border-soft);
+      background: var(--days-bg);
+      border: 2px solid var(--days-border);
       border-radius: 12px;
       padding: 12px 10px;
       text-align: center;
       margin-bottom: 12px;
-      box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.75);
+      box-shadow: inset 0 0 0 3px var(--days-inset), 0 4px 14px rgba(10, 5, 24, 0.38);
     }
 
-    body.night .days-card {
-      background: linear-gradient(180deg, #3b1d70 0%, #2b1654 100%);
-      box-shadow: inset 0 0 0 2px rgba(216, 180, 254, 0.25);
-    }
+    .days-label { font-family: var(--font-display); font-weight: 400; font-size: 11px; letter-spacing: 0.5px; color: #fde68a; }
+    .days-big { font-family: var(--font-display); font-weight: 400; font-size: 28px; line-height: 1.15; color: #fffbeb; text-shadow: 2px 2px 0 #3f1652, 0 0 10px rgba(253, 230, 138, 0.45); margin: 4px 0; }
+    .days-clock { font-family: var(--font-pixel); font-weight: 400; font-size: 15px; letter-spacing: 0.8px; color: #fef3c7; background: var(--days-clock-bg); display: inline-block; padding: 3px 10px; border-radius: 999px; border: 1px dashed rgba(249, 168, 212, 0.55); }
 
-    .days-label {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
-      color: var(--ink-soft);
-    }
-
-    .days-big {
-      font-family: 'Silkscreen', monospace;
-      font-size: 26px;
-      color: #9333ea;
-      text-shadow: 2px 2px 0 #fef08a;
-      margin: 4px 0;
-    }
-
-    body.night .days-big {
-      color: #fef08a;
-      text-shadow: 2px 2px 0 #7e22ce;
-    }
-
-    .days-clock {
-      font-family: 'Silkscreen', monospace;
-      font-size: 10px;
-      color: var(--ink);
-      background: rgba(255, 255, 255, 0.75);
-      display: inline-block;
-      padding: 3px 8px;
-      border-radius: 999px;
-      border: 1px dashed var(--border-dashed);
-    }
-
-    body.night .days-clock {
-      background: rgba(18, 8, 36, 0.7);
-    }
+    .todo-list { list-style: none; font-family: var(--font-pixel); font-size: 15.5px; line-height: 1.25; color: #e2e8f0; }
+    .todo-list li { padding: 3.5px 0; border-bottom: 1px dotted var(--todo-dot); }
+    .todo-list li:last-child { border-bottom: 0; }
 
     .site-footer {
       margin-top: 12px;
-      background: var(--card-bg);
-      border: 1.5px dashed var(--border-dashed);
+      background: var(--footer-bg);
+      border: 1.5px dashed var(--footer-border);
       border-radius: 10px;
       padding: 8px 12px;
       text-align: center;
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 14.5px;
+      letter-spacing: 0.4px;
       color: var(--ink-soft);
     }
 
-    /* barrinha discreta de musica la embaixo */
     .music-dock {
       position: fixed;
       left: 50%;
       bottom: 12px;
       transform: translateX(-50%);
       z-index: 20;
-      width: min(92vw, 460px);
-      background: var(--card-bg);
-      border: 1.5px solid var(--border-dashed);
+      width: min(92vw, 470px);
+      background: var(--dock-bg);
+      border: 1.5px solid var(--dock-border);
       border-radius: 999px;
       padding: 6px 12px;
       display: flex;
       align-items: center;
       gap: 9px;
-      box-shadow: 0 6px 18px rgba(24, 10, 48, 0.35);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(5, 3, 15, 0.65);
     }
 
-    .dock-btn {
-      font-family: 'Silkscreen', monospace;
-      font-size: 9px;
-      padding: 5px 10px;
+    .dock-btn { font-family: var(--font-pixel); font-weight: 400; font-size: 14px; letter-spacing: 0.3px; padding: 4px 12px; border-radius: 999px; border: 1.5px solid #fef08a; background: linear-gradient(180deg, #e5b84b 0%, #b58424 100%); color: #241504; cursor: pointer; white-space: nowrap; }
+    .dock-btn:hover { filter: brightness(1.08); }
+    .dock-track { font-family: var(--font-pixel); font-size: 15px; font-weight: 400; color: #fef3c7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
+
+    #bar { flex: 1; height: 8px; background: var(--bar-bg); border: 1px solid rgba(216, 180, 254, 0.36); border-radius: 999px; overflow: hidden; cursor: pointer; min-width: 60px; }
+    #fill { height: 100%; width: 0; background: linear-gradient(90deg, #93c5fd, #c084fc, #f472b6, #fde047); }
+    .dock-time { font-family: var(--font-pixel); font-weight: 400; font-size: 13.5px; color: var(--ink-soft); white-space: nowrap; }
+
+    .birb-widget { position: fixed; right: 20px; bottom: 10px; z-index: 30; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; pointer-events: none; }
+    .birb-widget > * { pointer-events: auto; }
+
+    .birb-chat {
+      width: min(86vw, 296px);
+      background: var(--birb-chat-bg);
+      border: 1.5px solid rgba(253, 230, 138, 0.56);
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(5, 3, 15, 0.76), inset 0 0 0 2px rgba(249, 168, 212, 0.10);
+      backdrop-filter: blur(8px);
+      transform-origin: bottom right;
+      animation: chat-pop 0.18s ease-out;
+    }
+
+    .birb-chat[hidden] { display: none; }
+
+    @keyframes chat-pop {
+      from { opacity: 0; transform: scale(0.88) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .birb-chat-head { background: var(--birb-chat-head); border-bottom: 1.5px dashed rgba(253, 230, 138, 0.42); padding: 6px 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .birb-name { font-family: var(--font-pixel); font-weight: 400; font-size: 15px; letter-spacing: 0.4px; color: #fef3c7; display: flex; align-items: center; gap: 6px; }
+    .birb-dot { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 6px #4ade80; display: inline-block; }
+    .birb-dot.offline { background: #fde047; box-shadow: 0 0 6px #fde047; }
+    .birb-head-actions { display: flex; align-items: center; gap: 4px; }
+    .birb-icon-btn { font-family: var(--font-pixel); font-weight: 400; font-size: 14px; padding: 2px 7px; border-radius: 6px; border: 1px solid rgba(253, 230, 138, 0.4); background: rgba(20, 12, 34, 0.65); color: #fef3c7; cursor: pointer; }
+    .birb-icon-btn:hover { background: rgba(249, 168, 212, 0.35); }
+
+    .birb-cfg { padding: 8px 9px; background: rgba(15, 10, 26, 0.90); border-bottom: 1.5px dashed rgba(216, 180, 254, 0.25); display: flex; flex-direction: column; gap: 6px; font-family: var(--font-pixel); font-size: 14px; color: var(--ink-soft); }
+    .birb-cfg[hidden] { display: none; }
+    .birb-cfg label { display: flex; flex-direction: column; gap: 3px; }
+    .birb-cfg input { background: rgba(34, 22, 54, 0.95); border: 1px solid rgba(216, 180, 254, 0.35); border-radius: 6px; padding: 4px 7px; font-family: var(--font-pixel); font-size: 14.5px; color: #fef3c7; outline: none; }
+    .birb-cfg input:focus { border-color: #fde047; }
+    .birb-cfg-note { font-size: 13px; line-height: 1.2; color: #cbb5e0; }
+    .birb-cfg-row { display: flex; gap: 5px; }
+
+    .birb-msgs { max-height: min(195px, 28vh); min-height: 92px; overflow-y: auto; padding: 9px; display: flex; flex-direction: column; gap: 6px; scrollbar-width: thin; scrollbar-color: rgba(216, 180, 254, 0.35) transparent; }
+    .birb-msg { max-width: 88%; padding: 5px 9px; border-radius: 9px; font-family: var(--font-pixel); font-size: 16px; line-height: 1.2; word-wrap: break-word; }
+    .birb-msg.bot { align-self: flex-start; background: rgba(58, 36, 78, 0.92); border: 1px solid rgba(253, 230, 138, 0.32); color: #fef3c7; border-bottom-left-radius: 3px; }
+    .birb-msg.user { align-self: flex-end; background: rgba(44, 62, 98, 0.92); border: 1px solid rgba(147, 197, 253, 0.35); color: #eff6ff; border-bottom-right-radius: 3px; }
+
+    .birb-form { display: flex; gap: 5px; padding: 7px 8px; border-top: 1px dashed rgba(216, 180, 254, 0.25); background: rgba(18, 12, 30, 0.72); }
+    .birb-input { flex: 1; min-width: 0; background: rgba(36, 24, 58, 0.92); border: 1.5px solid rgba(216, 180, 254, 0.32); border-radius: 999px; padding: 5px 11px; font-family: var(--font-pixel); font-size: 15.5px; color: #fef3c7; outline: none; }
+    .birb-input:focus { border-color: #fde047; }
+    .birb-send { font-family: var(--font-pixel); font-weight: 400; font-size: 14.5px; padding: 4px 11px; border-radius: 999px; border: 1.5px solid #fef08a; background: linear-gradient(180deg, #e5b84b 0%, #b58424 100%); color: #241504; cursor: pointer; }
+    .birb-send:hover { filter: brightness(1.08); }
+    .birb-send:disabled { opacity: 0.6; cursor: wait; }
+
+    .birb-actor { position: relative; display: flex; flex-direction: column; align-items: center; }
+
+    .birb-hint {
+      position: relative;
+      z-index: 2;
+      font-family: var(--font-pixel);
+      font-weight: 400;
+      font-size: 14.5px;
+      letter-spacing: 0.4px;
+      background: rgba(26, 17, 44, 0.94);
+      color: #fef3c7;
+      border: 1.5px dashed rgba(253, 230, 138, 0.65);
       border-radius: 999px;
-      border: 1.5px solid #a855f7;
-      background: linear-gradient(180deg, #fef08a 0%, #fde047 100%);
-      color: #422006;
+      padding: 4px 12px;
+      margin-bottom: -10px;
+      box-shadow: 0 4px 12px rgba(6, 3, 18, 0.65);
       cursor: pointer;
       white-space: nowrap;
+      animation: hint-bob 2.6s ease-in-out infinite;
     }
 
-    .dock-btn:hover {
-      filter: brightness(1.05);
+    .birb-hint[hidden] { display: none; }
+
+    @keyframes hint-bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
     }
 
-    .dock-track {
-      font-size: 11.5px;
-      font-weight: 800;
-      color: var(--ink);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-width: 150px;
+    .birb-btn { position: relative; background: transparent; border: 0; padding: 0; cursor: pointer; width: 164px; height: 164px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; outline: none; user-select: none; }
+
+    .birb-stage {
+      width: 158px;
+      height: 158px;
+      transform-origin: center bottom;
+      animation: birb-idle 2.8s ease-in-out infinite;
+      filter: drop-shadow(0 6px 14px rgba(6, 3, 18, 0.72)) drop-shadow(0 0 12px rgba(253, 230, 138, 0.22));
+      transition: filter 0.25s ease;
     }
 
-    #bar {
-      flex: 1;
-      height: 8px;
-      background: #ede9fe;
-      border: 1px solid var(--border-dashed);
-      border-radius: 999px;
-      overflow: hidden;
-      cursor: pointer;
-      min-width: 60px;
+    .birb-sprite-img { width: 100%; height: 100%; object-fit: contain; display: block; image-rendering: auto; pointer-events: none; }
+    .birb-sprite-img.is-fallback { border-radius: 50%; object-fit: cover; border: 3px solid rgba(253, 230, 138, 0.78); }
+
+    .birb-btn:hover .birb-stage { animation: birb-waddle 0.58s ease-in-out infinite; filter: drop-shadow(0 8px 16px rgba(6, 3, 18, 0.78)) drop-shadow(0 0 16px rgba(253, 230, 138, 0.42)); }
+    .birb-btn.state-think .birb-stage { animation: birb-think 0.95s ease-in-out infinite; filter: drop-shadow(0 6px 14px rgba(6, 3, 18, 0.72)) drop-shadow(0 0 14px rgba(186, 230, 253, 0.36)); }
+    .birb-btn.state-talk .birb-stage { animation: birb-talk 0.28s ease-in-out infinite; filter: drop-shadow(0 8px 18px rgba(6, 3, 18, 0.78)) drop-shadow(0 0 16px rgba(249, 168, 212, 0.40)); }
+    .birb-btn.state-happy .birb-stage { animation: birb-happy 0.46s ease-in-out 2; filter: drop-shadow(0 10px 20px rgba(6, 3, 18, 0.78)) drop-shadow(0 0 20px rgba(253, 230, 138, 0.52)); }
+
+    .birb-shadow { width: 92px; height: 12px; background: rgba(8, 4, 20, 0.52); border-radius: 50%; margin-top: -12px; animation: shadow-pulse 2.8s ease-in-out infinite; }
+    .birb-btn.state-talk .birb-shadow { animation: shadow-talk 0.28s ease-in-out infinite; }
+    .birb-btn.state-happy .birb-shadow { animation: shadow-happy 0.46s ease-in-out 2; }
+
+    @keyframes birb-idle { 0%, 100% { transform: translateY(0) scale(1.015, 0.985); } 50% { transform: translateY(-4px) scale(0.99, 1.025); } }
+    @keyframes birb-waddle { 0%, 100% { transform: rotate(-4.5deg) translateY(-2px); } 50% { transform: rotate(4.5deg) translateY(-6px); } }
+    @keyframes birb-think { 0%, 100% { transform: rotate(-7deg) translateY(-2px); } 50% { transform: rotate(5deg) translateY(-4px); } }
+    @keyframes birb-talk { 0%, 100% { transform: translateY(0) scale(1.04, 0.95); } 50% { transform: translateY(-10px) scale(0.97, 1.04) rotate(-2.5deg); } }
+    @keyframes birb-happy { 0%, 100% { transform: translateY(0) rotate(0deg) scale(1.05, 0.94); } 28% { transform: translateY(-16px) rotate(-5deg) scale(0.97, 1.05); } 72% { transform: translateY(-12px) rotate(5deg) scale(0.98, 1.04); } }
+    @keyframes shadow-pulse { 0%, 100% { transform: scaleX(1.02); opacity: 0.56; } 50% { transform: scaleX(0.88); opacity: 0.36; } }
+    @keyframes shadow-talk { 0%, 100% { transform: scaleX(1.06); opacity: 0.6; } 50% { transform: scaleX(0.76); opacity: 0.28; } }
+    @keyframes shadow-happy { 0%, 100% { transform: scaleX(1.06); opacity: 0.6; } 45% { transform: scaleX(0.66); opacity: 0.22; } }
+
+    .birb-fx-layer { position: absolute; inset: -16px 0 90px 0; pointer-events: none; overflow: visible; }
+    .birb-fx { position: absolute; font-family: var(--font-pixel); font-weight: 400; font-size: 18px; text-shadow: 0 2px 5px rgba(10, 5, 22, 0.95); animation: fx-up 1.2s ease-out forwards; white-space: nowrap; }
+
+    @keyframes fx-up {
+      0% { opacity: 0; transform: translateY(8px) scale(0.7); }
+      20% { opacity: 1; transform: translateY(-6px) scale(1.1); }
+      100% { opacity: 0; transform: translateY(-44px) scale(0.92); }
     }
 
-    #fill {
-      height: 100%;
-      width: 0;
-      background: linear-gradient(90deg, #c084fc, #f472b6, #fde047);
-    }
-
-    .dock-time {
-      font-family: 'Silkscreen', monospace;
-      font-size: 8px;
-      color: var(--ink-soft);
-      white-space: nowrap;
+    @media (max-width: 900px) {
+      body { padding-bottom: 186px; }
+      .birb-widget { right: 12px; bottom: 62px; }
+      .birb-btn { width: 116px; height: 116px; }
+      .birb-stage { width: 112px; height: 112px; }
+      .birb-shadow { width: 66px; height: 9px; margin-top: -8px; }
+      .birb-fx-layer { inset: -14px 0 64px 0; }
+      .birb-fx { font-size: 15px; }
     }
 
     @media (max-width: 820px) {
       .hero-banner { padding: 14px 20px; height: 155px; }
+      .hero-title h1 { font-size: 24px; }
       .three-col { grid-template-columns: 1fr; }
       .center-split { grid-template-columns: 1fr; }
       .stamp-strip { grid-template-columns: repeat(2, 1fr); }
@@ -764,7 +875,7 @@
 
     <div class="window-bar">
       <div class="window-title">✿ nosso cantinho // dois passarinhos &gt;///&lt;</div>
-      <button class="mini-win-btn" id="theme-btn" type="button">noite</button>
+      <button class="mini-win-btn" id="theme-btn" type="button">aurora</button>
     </div>
 
     <header class="hero-banner">
@@ -779,24 +890,23 @@
 
     <div class="marquee-bar">
       <span>
-        (≧◡≦) oii &gt;///&lt; choveu roxo ai?? &nbsp;✿&nbsp; segundo travesseiro na parede eh lei &nbsp;✿&nbsp; acai &gt; pizza &nbsp;✿&nbsp; beijinho &gt; brigadeiro &nbsp;✿&nbsp; promete avisar qnd for dormir ta?? &lt;(=w=)&gt;
+        (≧◡≦) oii &gt;///&lt; choveu roxo ai?? &nbsp;✦&nbsp; segundo travesseiro na parede eh lei &nbsp;✿&nbsp; acai &gt; pizza &nbsp;✦&nbsp; beijinho &gt; brigadeiro &nbsp;✿&nbsp; promete avisar qnd for dormir ta?? &lt;(=w=)&gt;
       </span>
     </div>
 
     <div class="three-col">
-      <!-- COLUNA ESQUERDA -->
       <aside>
-        <div class="box">
+        <div class="box box-nav">
           <div class="box-head">♡ cantinhos ♡</div>
           <div class="box-body nav-stack">
-            <a class="nav-gloss" href="#sec-welcome">✿ inicio</a>
-            <a class="nav-gloss lilac" href="#sec-notes">✉ bilhetinhos</a>
-            <a class="nav-gloss mint" href="#sec-roulette">★ o que fazer</a>
-            <a class="nav-gloss" href="./lore.html">❀ +pagina</a>
+            <a class="nav-gloss honey" href="#sec-welcome">✿ inicio</a>
+            <a class="nav-gloss rose" href="#sec-notes">✉ bilhetinhos</a>
+            <a class="nav-gloss moss" href="#sec-roulette">★ o que fazer</a>
+            <a class="nav-gloss sky" href="./lore.html">❀ +pagina</a>
           </div>
         </div>
 
-        <div class="box">
+        <div class="box box-about">
           <div class="box-head">♡ sobre nos ♡</div>
           <div class="box-body">
             <div class="mini-info-row"><span>bichinho</span><b>agapornis</b></div>
@@ -808,7 +918,6 @@
         </div>
       </aside>
 
-      <!-- COLUNA CENTRAL -->
       <main>
         <section id="sec-welcome" class="welcome-card">
           <div class="welcome-title">
@@ -825,14 +934,13 @@
         </section>
 
         <div class="stamp-strip">
-          <div class="stamp">piu ♥ piu</div>
-          <div class="stamp">choveu roxo</div>
-          <div class="stamp">sunny &lt;3</div>
-          <div class="stamp">acai &gt; pizza</div>
+          <div class="stamp s1">piu ♥ piu</div>
+          <div class="stamp s2">choveu roxo</div>
+          <div class="stamp s3">sunny &lt;3</div>
+          <div class="stamp s4">acai &gt; pizza</div>
         </div>
 
         <div class="center-split">
-          <!-- BILHETINHOS EM CADERNO PAUTADO -->
           <section id="sec-notes" class="notebook-box">
             <div class="notebook-paper">
               <div class="notebook-head">
@@ -855,15 +963,14 @@
             </div>
           </section>
 
-          <!-- SORTEIO + LEMBRETES -->
           <div class="polka-box">
-            <section id="sec-roulette" class="mini-panel">
+            <section id="sec-roulette" class="mini-panel roulette">
               <h3>★ o que fazer hoje?</h3>
               <div id="pick-out">clica pra sortear um plano &lt;(=w=)&gt;</div>
-              <button class="cute-btn primary" id="pick-btn" type="button" style="width: 100%;">sortear role</button>
+              <button class="cute-btn moss" id="pick-btn" type="button" style="width: 100%;">sortear role</button>
             </section>
 
-            <section class="mini-panel">
+            <section class="mini-panel lore">
               <h3>✿ guardadinho</h3>
               <div class="mini-lore">
                 <div>♡ americanas → comeco de tudo</div>
@@ -876,7 +983,6 @@
         </div>
       </main>
 
-      <!-- COLUNA DIREITA -->
       <aside>
         <div class="avatar-lace">
           <img id="icon-img" src="./icone-agapornis.jpeg" alt="agapornis pixel art">
@@ -889,7 +995,7 @@
           <div class="days-clock"><span id="h">00</span>:<span id="m">00</span>:<span id="s">00</span></div>
         </div>
 
-        <div class="box">
+        <div class="box box-todo">
           <div class="box-head">♡ promessinhas ♡</div>
           <div class="box-body">
             <ul class="todo-list">
@@ -909,13 +1015,62 @@
     </footer>
   </div>
 
-  <!-- player discreto fixo la embaixo -->
   <div class="music-dock" aria-label="player de musica">
     <button class="dock-btn" id="play-btn" type="button">tocar</button>
     <div class="dock-track" id="title">♫ A new kind of love</div>
     <div id="bar" title="clica pra pular"><div id="fill"></div></div>
     <div class="dock-time" id="time">00:00</div>
     <audio id="audio" preload="auto" autoplay loop></audio>
+  </div>
+
+  <div class="birb-widget" id="birb-widget" aria-label="agapornis interagivel">
+    <div class="birb-chat" id="birb-chat" hidden>
+      <div class="birb-chat-head">
+        <div class="birb-name">
+          <span class="birb-dot offline" id="birb-dot" title="modo offline ate ativar o worker"></span>
+          <span>piu.px</span>
+        </div>
+        <div class="birb-head-actions">
+          <button class="birb-icon-btn" id="birb-pet-btn" type="button" title="fazer carinho">♥</button>
+          <button class="birb-icon-btn" id="birb-cfg-btn" type="button" title="configurar openrouter">⚙</button>
+          <button class="birb-icon-btn" id="birb-close-btn" type="button" title="fechar">×</button>
+        </div>
+      </div>
+
+      <div class="birb-cfg" id="birb-cfg" hidden>
+        <label>
+          OpenRouter API Key (opcional se o worker estiver ativo)
+          <input type="password" id="birb-key-input" placeholder="sk-or-v1-..." autocomplete="off">
+        </label>
+        <label>
+          Modelo
+          <input type="text" id="birb-model-input" placeholder="deepseek/deepseek-chat" autocomplete="off">
+        </label>
+        <div class="birb-cfg-row">
+          <button class="cute-btn primary cfg-sm" id="birb-save-cfg" type="button">salvar</button>
+          <button class="cute-btn cfg-sm" id="birb-clear-cfg" type="button">limpar</button>
+        </div>
+        <div class="birb-cfg-note">sem worker ou chave ele responde no modo bobinho offline &lt;(=w=)&gt;</div>
+      </div>
+
+      <div class="birb-msgs" id="birb-msgs"></div>
+
+      <form class="birb-form" id="birb-form">
+        <input class="birb-input" id="birb-input" type="text" maxlength="160" placeholder="fala com o piu..." autocomplete="off">
+        <button class="birb-send" id="birb-send" type="submit">piu</button>
+      </form>
+    </div>
+
+    <div class="birb-actor">
+      <div class="birb-hint" id="birb-hint">piu? fala cmg</div>
+      <button class="birb-btn" id="birb-btn" type="button" title="clica no agapornis">
+        <div class="birb-fx-layer" id="birb-fx-layer" aria-hidden="true"></div>
+        <div class="birb-stage">
+          <img class="birb-sprite-img" id="birb-sprite-img" src="./piu-sprite.png" alt="agapornis Piu">
+        </div>
+        <div class="birb-shadow" aria-hidden="true"></div>
+      </button>
+    </div>
   </div>
 
   <script>
@@ -954,7 +1109,7 @@
       'cabelo de anime aprovado pela vovo.',
       'reencarnar em um agapornis e continuar voltando <(=w=)>',
       'nem todo dia precisa ser perfeito pra valer a pena.',
-      'chocotone oficial do fim de ano.',
+      'chocotone oficial do fim do ano.',
       'eu tbm te amo mais q tudo >///<',
       'palha italiana com nota maxima.',
       'um tempinho so nosso, sem pressa.',
@@ -973,10 +1128,9 @@
     const pad = n => String(n).padStart(2, '0')
     const fmt = t => `${pad(Math.floor(t / 60))}:${pad(Math.floor(t % 60))}`
 
-    // fallback automatico de extensao (.jpeg -> .jpg -> .png -> .gif -> maiusculas)
-    function attachFallback(img, base) {
+    function attachFallback(img, base, customExts) {
       if (!img) return
-      const exts = ['.jpg', '.png', '.gif', '.JPG', '.JPEG', '.PNG']
+      const exts = customExts || ['.jpg', '.png', '.gif', '.JPG', '.JPEG', '.PNG']
       let step = 0
       img.onerror = () => {
         if (step < exts.length) {
@@ -990,6 +1144,29 @@
     attachFallback($('bg-img'), 'bg-agapornis')
     attachFallback($('banner-img'), 'banner-ninho')
     attachFallback($('icon-img'), 'icone-agapornis')
+
+    ;(() => {
+      const img = $('birb-sprite-img')
+      if (!img) return
+      const tries = [
+        './piu-sprite.PNG',
+        './piu-sprite.webp',
+        './piu-sprite.jpeg',
+        './piu-sprite.jpg',
+        './icone-agapornis.jpeg',
+        './icone-agapornis.jpg'
+      ]
+      let step = 0
+      img.onerror = () => {
+        if (step < tries.length) {
+          const next = tries[step++]
+          img.classList.toggle('is-fallback', next.includes('icone-agapornis'))
+          img.src = next
+        } else {
+          img.onerror = null
+        }
+      }
+    })()
 
     function tick() {
       const sec = Math.floor(Math.max(0, Date.now() - start) / 1000)
@@ -1077,11 +1254,10 @@
     }
 
     $('theme-btn').onclick = () => {
-      const on = document.body.classList.toggle('night')
-      $('theme-btn').textContent = on ? 'dia' : 'noite'
+      const on = document.body.classList.toggle('aurora')
+      $('theme-btn').textContent = on ? 'noite' : 'aurora'
     }
 
-    // musica: tenta tocar ao abrir; se o navegador bloquear, inicia no primeiro clique em qualquer lugar
     const audio = $('audio')
     audio.src = track.src
     audio.volume = 0.65
@@ -1131,6 +1307,275 @@
       const r = e.currentTarget.getBoundingClientRect()
       audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration
     }
+
+    const BIRB_CONFIG = {
+      defaultModel: 'deepseek/deepseek-chat',
+      endpoint: 'https://openrouter.ai/api/v1/chat/completions',
+      proxyUrl: 'https://lovers.joaoricardojr789.workers.dev',
+      maxHistory: 6,
+      storageKey: 'piu_or_key',
+      storageModel: 'piu_or_model',
+      systemPrompt:
+        'voce eh um agapornis amarelo e verde pequenininho e meio burrinho chamado Piu, morando num site de um casal. ' +
+        'fale sempre em portugues bem informal, tudo minusculo, frases curtinhas (no maximo 1 ou 2 frases curtas), ' +
+        'doce, meio distraido e confuso com coisas dificeis (se perguntarem algo complicado voce entende errado e pensa em semente, acai, beijinho, segundo travesseiro, celta branco ou chuva roxa). ' +
+        'use uns pius ou kaomojis fofos de vez em quando tipo "piu!", "o.o", "<(=w=)>", ">///<". nunca diga que eh ia.'
+    }
+
+    const birbBtn = $('birb-btn')
+    const birbChat = $('birb-chat')
+    const birbHint = $('birb-hint')
+    const birbMsgs = $('birb-msgs')
+    const birbForm = $('birb-form')
+    const birbInput = $('birb-input')
+    const birbSend = $('birb-send')
+    const birbDot = $('birb-dot')
+    const birbCfg = $('birb-cfg')
+    const birbKeyInput = $('birb-key-input')
+    const birbModelInput = $('birb-model-input')
+    const birbFxLayer = $('birb-fx-layer')
+
+    let birbHistory = []
+    let birbStateTimer = null
+    let birbBusy = false
+
+    function readStore(k) {
+      try { return localStorage.getItem(k) || '' } catch { return '' }
+    }
+    function writeStore(k, v) {
+      try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k) } catch {}
+    }
+
+    function getApiKey() { return readStore(BIRB_CONFIG.storageKey).trim() }
+    function getModel() { return readStore(BIRB_CONFIG.storageModel).trim() || BIRB_CONFIG.defaultModel }
+
+    function syncBirbStatus() {
+      const hasProxy = Boolean(BIRB_CONFIG.proxyUrl.trim())
+      const hasKey = Boolean(getApiKey())
+      const online = hasProxy || hasKey
+      birbDot.classList.toggle('offline', !online)
+      birbDot.title = hasProxy
+        ? `online via ${getModel()}`
+        : hasKey
+          ? `online via ${getModel()} (chave local)`
+          : 'modo bobinho offline (clica em ⚙ pra colocar a chave)'
+    }
+
+    function setBirbState(state, ms) {
+      clearTimeout(birbStateTimer)
+      birbBtn.classList.remove('state-think', 'state-talk', 'state-happy')
+      if (state) birbBtn.classList.add(`state-${state}`)
+      if (ms) {
+        birbStateTimer = setTimeout(() => {
+          birbBtn.classList.remove('state-think', 'state-talk', 'state-happy')
+        }, ms)
+      }
+    }
+
+    function spawnFx(symbols, colors) {
+      const maxX = birbBtn.clientWidth ? Math.max(40, birbBtn.clientWidth - 52) : 84
+      symbols.forEach((sym, idx) => {
+        setTimeout(() => {
+          const el = document.createElement('span')
+          el.className = 'birb-fx'
+          el.textContent = sym
+          el.style.left = `${22 + Math.random() * maxX}px`
+          el.style.bottom = `${8 + Math.random() * 22}px`
+          el.style.color = colors[idx % colors.length]
+          birbFxLayer.appendChild(el)
+          setTimeout(() => el.remove(), 1220)
+        }, idx * 130)
+      })
+    }
+
+    function addBirbMsg(role, text) {
+      const el = document.createElement('div')
+      el.className = `birb-msg ${role}`
+      el.textContent = text
+      birbMsgs.appendChild(el)
+      birbMsgs.scrollTop = birbMsgs.scrollHeight
+      return el
+    }
+
+    function offlineDumbReply(raw) {
+      const t = raw.toLowerCase()
+      if (/\b(oi|ola|oii|eai|eae)\b/.test(t)) return 'piu!! oii o.o trouxe semente ou so carinho??'
+      if (/(acai|fome|comida|comer|lanche|pizza)/.test(t)) return 'acai?? onde?? meu cerebro tem 2 penas mas entendi acai <(=w=)>'
+      if (/(beijinho|brigadeiro|doce|torta|chocotone|palha)/.test(t)) return 'beijinho > tudo!! mas n da chocolate pro passarinho pfvr o.o'
+      if (/(amo|carinho|fofo|lindo|saudade)/.test(t)) return 'piu piu!! >///< fiquei vermelho debaixo da pena amarela'
+      if (/(roxo|chuva|ceu|estrela)/.test(t)) return 'choveu roxo?? se cair uva eu como tudo piu!'
+      if (/(celta|carro|role)/.test(t)) return 'vrum vrum,, eu dirijo o celta branco se alcancar o pedal <(=w=)>'
+      if (/(sunny|gyro|jojo)/.test(t)) return 'piu o.o sunny me olhou torto,, to escondido atras do botao'
+      if (/(dormir|sono|boa noite)/.test(t)) return 'ja vai?? avisa antes de dormir ta,, senao eu fico piando baixo'
+      if (t.includes('?')) return 'hmm.. essa pergunta eh mto dificil pra minha cabecinha,, tenta me oferecer girassol o.o'
+
+      const fallback = [
+        'piu! n entendi metade mas concordo 100% <(=w=)>',
+        'o.o pisca pisca... desculpa tava olhando uma estrelinha ali',
+        'hmph.. traduz em idioma de passarinho (semente)',
+        'piu? acho q meu unico neuronio saiu pra tomar acai',
+        'fala dnv q eu tava arrumando a pena da asa >///<',
+        'sei n em,, mas parece coisa de segundo travesseiro na parede'
+      ]
+      return fallback[Math.floor(Math.random() * fallback.length)]
+    }
+
+    async function askBirb(userText) {
+      const apiKey = getApiKey()
+      const proxyUrl = BIRB_CONFIG.proxyUrl.trim()
+
+      if (!proxyUrl && !apiKey) {
+        await new Promise(r => setTimeout(r, 450))
+        return offlineDumbReply(userText)
+      }
+
+      const payloadMessages = [
+        { role: 'system', content: BIRB_CONFIG.systemPrompt },
+        ...birbHistory.slice(-BIRB_CONFIG.maxHistory),
+        { role: 'user', content: userText }
+      ]
+
+      const url = proxyUrl || BIRB_CONFIG.endpoint
+      const headers = { 'Content-Type': 'application/json' }
+      if (!proxyUrl) {
+        headers['Authorization'] = `Bearer ${apiKey}`
+        headers['HTTP-Referer'] = location.href.startsWith('http') ? location.href : 'https://d00dl4.github.io/Lovers/'
+        headers['X-Title'] = 'nosso-ninho-piu'
+      }
+
+      const res = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          model: getModel(),
+          messages: payloadMessages,
+          max_tokens: 90,
+          temperature: 0.9
+        })
+      })
+
+      if (!res.ok) throw new Error(`HTTP ${res.status}`)
+      const data = await res.json()
+      const reply = data?.choices?.[0]?.message?.content?.trim()
+      if (!reply) throw new Error('empty')
+
+      birbHistory.push({ role: 'user', content: userText })
+      birbHistory.push({ role: 'assistant', content: reply })
+      if (birbHistory.length > BIRB_CONFIG.maxHistory * 2) {
+        birbHistory = birbHistory.slice(-BIRB_CONFIG.maxHistory * 2)
+      }
+      return reply
+    }
+
+    function openBirbChat() {
+      birbChat.hidden = false
+      birbHint.hidden = true
+      if (!birbMsgs.children.length) {
+        addBirbMsg('bot', 'piu! <(=w=)> eu sou meio burrinho mas sei ouvir,, fala cmg!')
+      }
+      setBirbState('happy', 920)
+      spawnFx(['piu!', '✿'], ['#fde68a', '#f9a8d4'])
+      birbInput.focus()
+    }
+
+    birbBtn.onclick = () => {
+      if (birbChat.hidden) {
+        openBirbChat()
+      } else {
+        setBirbState('happy', 920)
+        spawnFx(['♥', 'piu!'], ['#f9a8d4', '#fde68a'])
+      }
+    }
+
+    birbHint.onclick = openBirbChat
+
+    $('birb-close-btn').onclick = () => {
+      birbChat.hidden = true
+      birbCfg.hidden = true
+    }
+
+    $('birb-pet-btn').onclick = () => {
+      setBirbState('happy', 950)
+      spawnFx(['♥', '♥', '♪'], ['#f9a8d4', '#fde68a', '#bbf7d0'])
+      const petLines = [
+        'piu piu!! faz mais >///<',
+        'eita coceguinha na cabeca <(=w=)>',
+        'desbloqueou modo bolinha fofa!!'
+      ]
+      addBirbMsg('bot', petLines[Math.floor(Math.random() * petLines.length)])
+    }
+
+    $('birb-cfg-btn').onclick = () => {
+      birbCfg.hidden = !birbCfg.hidden
+      if (!birbCfg.hidden) {
+        birbKeyInput.value = getApiKey()
+        birbModelInput.value = getModel()
+      }
+    }
+
+    $('birb-save-cfg').onclick = () => {
+      writeStore(BIRB_CONFIG.storageKey, birbKeyInput.value.trim())
+      writeStore(BIRB_CONFIG.storageModel, birbModelInput.value.trim() || BIRB_CONFIG.defaultModel)
+      syncBirbStatus()
+      birbCfg.hidden = true
+      setBirbState('happy', 920)
+      spawnFx(['★', 'piu!'], ['#fde68a', '#bae6fd'])
+      addBirbMsg('bot', getApiKey() ? 'salvei a chave local! meu cerebro cresceu 1 pixel o.o' : 'sem chave local,, usando o worker se tiver ativo!')
+    }
+
+    $('birb-clear-cfg').onclick = () => {
+      writeStore(BIRB_CONFIG.storageKey, '')
+      birbKeyInput.value = ''
+      birbHistory = []
+      syncBirbStatus()
+      addBirbMsg('bot', 'limpei a chave local,, voltando pro padrao <(=w=)>')
+    }
+
+    birbForm.onsubmit = async e => {
+      e.preventDefault()
+      const text = birbInput.value.trim()
+      if (!text || birbBusy) return
+
+      birbInput.value = ''
+      birbBusy = true
+      birbSend.disabled = true
+      addBirbMsg('user', text)
+
+      const thinkingEl = addBirbMsg('bot', 'piu... ?')
+      setBirbState('think')
+      spawnFx(['?'], ['#bae6fd'])
+
+      try {
+        const reply = await askBirb(text)
+        thinkingEl.textContent = reply
+        setBirbState('talk', 1500)
+        spawnFx(['♪', 'piu'], ['#fde68a', '#f9a8d4'])
+      } catch {
+        thinkingEl.textContent = 'piu?? buguei meu cerebro (confere o worker ou a chave em ⚙) o.o'
+        setBirbState('think', 900)
+      } finally {
+        birbMsgs.scrollTop = birbMsgs.scrollHeight
+        birbBusy = false
+        birbSend.disabled = false
+        birbInput.focus()
+      }
+    }
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !birbChat.hidden) {
+        birbChat.hidden = true
+        birbCfg.hidden = true
+      }
+    })
+
+    setInterval(() => {
+      if (birbChat.hidden && !birbBusy) {
+        const idleFx = Math.random() < 0.5 ? ['♪'] : ['✿']
+        spawnFx(idleFx, ['#fde68a', '#bbf7d0'])
+      }
+    }, 16000)
+
+    syncBirbStatus()
   </script>
 </body>
 </html>
