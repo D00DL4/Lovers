@@ -161,7 +161,32 @@
       'torta de limão e batata na airfryer.',
       'deixando a mecha combinando salva na memória.',
       'sunny mandou um oi.',
-      'esse uptime aqui só sobe.'
+      'a gente ainda não resolveu o leite condensado na panela.',
+      'beijinho > brigadeiro.',
+      'pizza? não, açaí.',
+      'your reality no piano tá na lista.',
+      'tokyo revengers pendente mais uma vez.',
+      'fighting gold ou nada.',
+      'promessa oficial de avisar quando for dormir.',
+      'não precisa ser weather report pra mudar o clima.',
+      'segurança máxima ativada.',
+      'hmph. (tradução: tô com saudade)',
+      'o contrato ainda tá de pé.',
+      'duas rotinas diferentes, o mesmo lado.',
+      'até nos dias corridos eu quero achar um tempinho pra você.',
+      'sem script dessa vez.',
+      'nunca foi só "gosto bastante".',
+      'o baralho não é fbi, mas quase.',
+      'tudo começou numa ida aleatória nas americanas.',
+      'cabelo de anime aprovado pela vovó.',
+      'reencarnar em um agapornis e continuar voltando.',
+      'nem todo dia precisa ser perfeito pra valer a pena.',
+      'chocotone oficial do fim de ano.',
+      'eu também te amo mais que tudo.',
+      'palha italiana com nota máxima.',
+      'um tempinho só nosso, sem pressa.',
+      'uma blusa da jolyne e um plano.',
+      'a gente se soltou e eu gostei.'
     ]
 
     const $ = id => document.getElementById(id)
@@ -180,13 +205,26 @@
     tick()
     setInterval(tick, 1000)
 
-    let prev = -1
+    // fila embaralhada: só repete depois de mostrar todas
+    let queue = []
+    let last = ''
+
+    function refill() {
+      queue = [...notes]
+      for (let i = queue.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1))
+        ;[queue[i], queue[j]] = [queue[j], queue[i]]
+      }
+      if (queue.length > 1 && queue[queue.length - 1] === last) {
+        ;[queue[0], queue[queue.length - 1]] = [queue[queue.length - 1], queue[0]]
+      }
+    }
+
     $('note-btn').onclick = () => {
-      let i
-      do i = Math.floor(Math.random() * notes.length)
-      while (notes.length > 1 && i === prev)
-      prev = i
-      $('note').textContent = notes[i]
+      if (notes.length === 0) return
+      if (queue.length === 0) refill()
+      last = queue.pop()
+      $('note').textContent = last
     }
 
     const audio = $('audio')
